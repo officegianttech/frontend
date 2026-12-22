@@ -54,7 +54,7 @@ const shopNav = [
 const WHATSAPP_SUPPORT_URL = "https://wa.me/2347065488563";
 
 const navLinkClassName =
-  "shrink-0 py-4 text-[15px] text-white/90 hover:text-primary";
+  "shrink-0 py-4 text-sm text-white/90 hover:text-primary";
 
 const iconButtonClassName =
   "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-[10px] text-white outline-none hover:bg-white/10";
@@ -91,16 +91,18 @@ export function MarketplaceHeader() {
         role="search"
       >
         <div className="flex h-10 rounded-[10px] border border-border bg-white focus-within:border-navy/30">
-          <SearchCategorySelect
-            value={searchCategory}
-            groups={categoryGroups}
-            onChange={setSearchCategory}
-          />
+          <div className="hidden h-full md:flex">
+            <SearchCategorySelect
+              value={searchCategory}
+              groups={categoryGroups}
+              onChange={setSearchCategory}
+            />
+          </div>
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="What are you looking for?"
+            placeholder="Search supplies"
             className="min-w-0 flex-1 bg-transparent py-0 pr-11 pl-3 text-sm text-navy outline-none placeholder:text-muted-foreground"
           />
         </div>
@@ -117,7 +119,7 @@ export function MarketplaceHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy">
-      <div className="relative mx-auto flex max-w-marketplace items-center justify-between px-4 py-4 md:hidden">
+      <div className="relative mx-auto flex max-w-marketplace items-center justify-between px-4 py-3 md:hidden">
         <button
           type="button"
           className={iconButtonClassName}
@@ -228,7 +230,7 @@ export function MarketplaceHeader() {
               </Link>
             ))}
           </div>
-          <p className="hidden shrink-0 text-[15px] text-white/90 sm:block">
+          <p className="hidden shrink-0 text-sm text-white/90 sm:block">
             Need help?{" "}
             <a
               href={WHATSAPP_SUPPORT_URL}

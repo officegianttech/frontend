@@ -130,7 +130,7 @@ function CartLineRow({
             <div className="min-w-0 flex-1">
               <Link
                 to={marketplaceProductPath(product.id)}
-                className="block text-base font-medium text-navy hover:text-primary"
+                className="block text-sm font-medium text-navy hover:text-primary md:text-base"
               >
                 {product.name}
                 {product.detail ? `, ${product.detail}` : ""}
@@ -142,7 +142,7 @@ function CartLineRow({
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={total}
-                className="shrink-0 text-base font-semibold tabular-nums tracking-[-0.02em] text-navy"
+                className="shrink-0 text-sm font-semibold tabular-nums tracking-[-0.02em] text-navy md:text-base"
                 initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}

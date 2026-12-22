@@ -30,7 +30,7 @@ export function Logo({ className, to = "/", variant = "default" }: LogoProps) {
       </span> */}
       <span
         className={cn(
-          "text-lg font-semibold tracking-tight",
+          "text-base font-semibold tracking-tight md:text-lg",
           light ? "text-white" : "text-navy",
         )}
       >

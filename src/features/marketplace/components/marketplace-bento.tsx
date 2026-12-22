@@ -51,7 +51,7 @@ export function MarketplaceBento() {
       <div className="mx-auto max-w-marketplace px-4 pb-10 md:px-6">
         <h2
           id="office-staples"
-          className="text-xl font-medium tracking-[-0.03em] md:text-2xl"
+          className="text-lg font-medium tracking-[-0.03em] md:text-2xl"
         >
           Office staples
         </h2>
@@ -89,7 +89,7 @@ export function MarketplaceBento() {
                   {Icon ? (
                     <Icon className="mb-3 size-6 text-primary" weight="regular" />
                   ) : null}
-                  <h3 className="max-w-sm text-xl font-normal tracking-[-0.03em] md:text-2xl md:leading-[1.15]">
+                  <h3 className="max-w-sm text-lg font-normal tracking-[-0.03em] md:text-2xl md:leading-[1.15]">
                     {tile.title}
                   </h3>
                   <p

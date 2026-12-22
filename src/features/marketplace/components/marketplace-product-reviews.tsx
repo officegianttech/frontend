@@ -122,7 +122,7 @@ export function MarketplaceProductReviews({
             {...stat}
             transition={{ duration: 0.45, ease }}
           >
-            <p className="text-3xl font-semibold tabular-nums tracking-[-0.03em] text-navy">
+            <p className="text-2xl font-semibold tabular-nums tracking-[-0.03em] text-navy md:text-3xl">
               {summary.average.toFixed(1)}
             </p>
             <div className="mt-1 flex justify-center">
@@ -137,7 +137,7 @@ export function MarketplaceProductReviews({
             {...stat}
             transition={{ duration: 0.45, delay: 0.08, ease }}
           >
-            <p className="text-3xl font-semibold tabular-nums tracking-[-0.03em] text-navy">
+            <p className="text-2xl font-semibold tabular-nums tracking-[-0.03em] text-navy md:text-3xl">
               {summary.recommendedPercent}%
             </p>
             <p className="mt-3 text-sm leading-5 text-muted-foreground">

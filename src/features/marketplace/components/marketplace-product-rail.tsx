@@ -52,7 +52,7 @@ export function MarketplaceProductRail({
         <div className="flex items-center justify-between gap-4">
           <motion.h2
             id={id}
-            className="text-xl font-medium tracking-[-0.03em] md:text-2xl"
+            className="text-lg font-medium tracking-[-0.03em] md:text-2xl"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={marketplaceViewport}

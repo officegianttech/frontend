@@ -49,7 +49,7 @@ function MarketplaceCartContent() {
         </ol>
       </motion.nav>
       <motion.h1
-        className="mt-6 text-2xl font-medium tracking-[-0.03em] text-navy md:text-3xl"
+        className="mt-6 text-xl font-medium tracking-[-0.03em] text-navy md:text-3xl"
         initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease }}

@@ -117,18 +117,18 @@ export function MarketplaceProductCard({
         </div>
       </div>
       <Link to={to} className="mt-3">
-        <h3 className="text-[15px] leading-6 font-medium text-navy underline-offset-2 group-hover:underline">
+        <h3 className="line-clamp-2 text-sm leading-5 font-medium text-navy underline-offset-2 group-hover:underline">
           {title}
         </h3>
       </Link>
       <p
-        className="mt-1.5 flex items-center gap-1.5 text-sm font-medium tabular-nums text-navy"
+        className="mt-1.5 flex items-center gap-1.5 text-xs font-medium tabular-nums text-navy md:text-sm"
         aria-label={`Rated ${rating.toFixed(1)} out of 5`}
       >
         <RatingStars value={rating} />
         <span>{rating.toFixed(1)}</span>
       </p>
-      <p className="mt-2 text-sm font-semibold tabular-nums tracking-[-0.02em]">
+      <p className="mt-1.5 text-sm font-semibold tabular-nums tracking-[-0.02em]">
         NGN {product.price.toLocaleString("en-NG")}
       </p>
     </article>

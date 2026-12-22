@@ -38,7 +38,7 @@ export function MarketplaceNewsletter() {
           <div className="max-w-md">
             <h2
               id="newsletter"
-              className="text-2xl font-medium tracking-[-0.03em] md:text-3xl md:leading-[1.15]"
+              className="text-xl font-medium tracking-[-0.03em] md:text-3xl md:leading-[1.15]"
             >
               Sign up & Save
             </h2>

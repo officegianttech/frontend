@@ -68,7 +68,7 @@ export function MarketplaceProductBuyBox({
     >
       <motion.h1
         variants={item}
-        className="text-navy text-2xl font-medium tracking-[-0.03em] md:text-3xl md:leading-10"
+        className="text-navy text-xl font-medium tracking-[-0.03em] md:text-3xl md:leading-10"
       >
         {product.name}
       </motion.h1>
@@ -95,7 +95,7 @@ export function MarketplaceProductBuyBox({
       <motion.div variants={item} className="mt-5 border-t border-border" />
       <motion.p
         variants={item}
-        className="mt-5 text-navy text-2xl font-semibold tabular-nums tracking-[-0.03em]"
+        className="mt-5 text-navy text-xl font-semibold tabular-nums tracking-[-0.03em] md:text-2xl"
       >
         NGN {product.price.toLocaleString("en-NG")}
       </motion.p>

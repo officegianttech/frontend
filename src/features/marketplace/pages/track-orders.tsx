@@ -105,7 +105,7 @@ function TrackOrdersContent() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease }}
       >
-        <h1 className="mt-6 text-2xl font-medium tracking-[-0.03em] text-navy md:text-3xl">
+        <h1 className="mt-6 text-xl font-medium tracking-[-0.03em] text-navy md:text-3xl">
           Track orders
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-navy">

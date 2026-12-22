@@ -94,7 +94,7 @@ export function MarketplaceBanners() {
               />
               <span className="absolute inset-0 bg-navy/40" />
               <div className="relative mx-auto w-full max-w-marketplace px-4 md:px-6">
-                <h2 className="text-2xl font-medium leading-[1.15] tracking-[-0.03em] md:text-3xl lg:text-4xl">
+                <h2 className="text-xl font-medium leading-[1.2] tracking-[-0.03em] md:text-3xl lg:text-4xl">
                   {slide.title}
                 </h2>
                 <p className="mt-3 max-w-sm text-sm font-medium leading-6 text-white/70 md:text-base">

@@ -45,7 +45,7 @@ function MarketplaceCheckoutSuccessContent() {
   if (checkout.isError) {
     return (
       <div className="mx-auto max-w-xl px-4 pt-16 pb-16 md:px-6">
-        <h1 className="text-2xl font-medium tracking-[-0.03em] text-navy">
+        <h1 className="text-xl font-medium tracking-[-0.03em] text-navy md:text-2xl">
           We could not find this payment
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -67,7 +67,7 @@ function MarketplaceCheckoutSuccessContent() {
   if (checkout.data?.status === "failed" || checkout.data?.status === "expired") {
     return (
       <div className="mx-auto max-w-xl px-4 pt-16 pb-16 md:px-6">
-        <h1 className="text-2xl font-medium tracking-[-0.03em] text-navy">
+        <h1 className="text-xl font-medium tracking-[-0.03em] text-navy md:text-2xl">
           Payment was not completed
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -90,7 +90,7 @@ function MarketplaceCheckoutSuccessContent() {
   if (!order) {
     return (
       <div className="mx-auto max-w-xl px-4 pt-16 pb-16 md:px-6">
-        <h1 className="text-2xl font-medium tracking-[-0.03em] text-navy">
+        <h1 className="text-xl font-medium tracking-[-0.03em] text-navy md:text-2xl">
           Confirming your payment
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -113,7 +113,7 @@ function MarketplaceCheckoutSuccessContent() {
         <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Check className="size-7" weight="bold" />
         </span>
-        <h1 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-navy md:text-3xl">
+        <h1 className="mt-5 text-xl font-medium tracking-[-0.03em] text-navy md:text-3xl">
           Thank you for your order!
         </h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">

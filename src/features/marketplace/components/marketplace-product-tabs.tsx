@@ -164,7 +164,7 @@ export function MarketplaceProductTabs({
       >
         <h2
           id="product-information-heading"
-          className="text-xl font-medium tracking-[-0.03em] text-navy md:text-2xl"
+          className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
         >
           Product information
         </h2>
@@ -191,7 +191,7 @@ export function MarketplaceProductTabs({
       >
         <h2
           id="product-specifications-heading"
-          className="text-xl font-medium tracking-[-0.03em] text-navy md:text-2xl"
+          className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
         >
           Specifications
         </h2>
@@ -234,7 +234,7 @@ export function MarketplaceProductTabs({
       >
         <h2
           id="product-reviews-heading"
-          className="text-xl font-medium tracking-[-0.03em] text-navy md:text-2xl"
+          className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
         >
           Reviews
         </h2>
@@ -260,7 +260,7 @@ export function MarketplaceProductTabs({
           <section aria-labelledby="product-recommended-heading">
             <h2
               id="product-recommended-heading"
-              className="text-xl font-medium tracking-[-0.03em] text-navy md:text-2xl"
+              className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
             >
               Recommended products
             </h2>

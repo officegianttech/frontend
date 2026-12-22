@@ -43,7 +43,7 @@ function MarketplaceAccountContent() {
 
   return (
     <div className="mx-auto max-w-marketplace px-4 pt-6 pb-12 md:px-6 md:pb-16">
-      <h1 className="text-2xl font-medium tracking-[-0.03em] text-navy md:text-3xl">
+      <h1 className="text-xl font-medium tracking-[-0.03em] text-navy md:text-3xl">
         Account
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">

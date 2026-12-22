@@ -3,7 +3,7 @@ import { MarketplaceLayout } from "@/features/marketplace/components/marketplace
 function AccountAreaPage({ title }: { title: string }) {
   return (
     <MarketplaceLayout mainClassName="mx-auto max-w-marketplace px-4 py-12 md:px-6">
-      <h1 className="text-3xl font-medium tracking-[-0.03em]">{title}</h1>
+      <h1 className="text-xl font-medium tracking-[-0.03em] md:text-3xl">{title}</h1>
     </MarketplaceLayout>
   );
 }

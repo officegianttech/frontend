@@ -42,11 +42,11 @@ export function MarketplaceCategories() {
 
   return (
     <section aria-labelledby="shop-by-category" aria-roledescription="carousel">
-      <div className="mx-auto max-w-marketplace px-4 py-8 md:px-6">
+      <div className="mx-auto max-w-marketplace px-4 py-6 md:px-6 md:py-8">
         <div className="flex items-center justify-between gap-4">
           <motion.h2
             id="shop-by-category"
-            className="text-xl font-medium tracking-[-0.03em] md:text-2xl"
+            className="text-lg font-medium tracking-[-0.03em] md:text-2xl"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={marketplaceViewport}
@@ -135,7 +135,7 @@ export function MarketplaceCategories() {
                         />
                       )}
                     </span>
-                    <span className="text-[15px] font-medium leading-5">
+                    <span className="text-sm font-medium leading-5">
                       {category.name}
                     </span>
                   </Link>

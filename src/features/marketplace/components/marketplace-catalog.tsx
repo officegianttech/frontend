@@ -65,7 +65,7 @@ export function MarketplaceCatalog() {
 
   return (
     <section className="mx-auto max-w-marketplace px-4 py-6 md:px-6">
-      <h1 className="text-xl font-medium tracking-[-0.03em] md:text-2xl">
+      <h1 className="text-lg font-medium tracking-[-0.03em] md:text-2xl">
         {title}
       </h1>
       <p className="mt-1 text-sm text-muted-foreground">
@@ -77,7 +77,7 @@ export function MarketplaceCatalog() {
       </p>
       {loading ? (
         <div
-          className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"
+          className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6"
           aria-busy="true"
         >
           {Array.from({ length: 12 }, (_, index) => (
@@ -89,7 +89,7 @@ export function MarketplaceCatalog() {
           Nothing in this category yet.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6">
           {products.map((product, index) => (
             <motion.div
               key={product.id}
