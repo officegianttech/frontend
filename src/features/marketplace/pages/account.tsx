@@ -30,7 +30,7 @@ function MarketplaceAccountContent() {
   const corporate = hasActiveCorporateMembership(session.data);
 
   function onLogout() {
-    void navigate("/marketplace", { replace: true });
+    void navigate("/", { replace: true });
     logout.mutate(undefined, {
       onSuccess: () => {
         toast.success("You have been logged out");
@@ -53,14 +53,14 @@ function MarketplaceAccountContent() {
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
-          to="/marketplace"
+          to="/"
           className={cn(buttonVariants({ variant: "outline" }), "h-9")}
         >
           Continue shopping
         </Link>
         {corporate ? (
           <a
-            href={corporateUrl("/corporate")}
+            href={corporateUrl("/dashboard")}
             className={cn(buttonVariants({ variant: "outline" }), "h-9")}
           >
             Company workspace

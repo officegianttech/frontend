@@ -59,9 +59,14 @@ export function postAuthPath(fromPathname?: string | null) {
     !path.startsWith("/signup") &&
     !path.startsWith("/forgot-password")
   ) {
+    if (path === "/marketplace" || path.startsWith("/marketplace/") || path.startsWith("/marketplace?")) {
+      const rest = path.replace(/^\/marketplace/, "") || "/";
+      if (rest.startsWith("?")) return `/${rest}`;
+      return rest.startsWith("/") ? rest : `/${rest}`;
+    }
     return path;
   }
-  return "/marketplace";
+  return "/";
 }
 
 export function loginPath(redirectTo?: string | null) {
@@ -74,7 +79,7 @@ export function signupPath(redirectTo?: string | null) {
 
 function withAuthRedirect(path: "/login" | "/signup", redirectTo?: string | null) {
   const next = postAuthPath(redirectTo);
-  if (next === "/marketplace") {
+  if (next === "/") {
     return path;
   }
 

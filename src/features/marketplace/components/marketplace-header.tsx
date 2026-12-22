@@ -13,10 +13,7 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
-import {
-  useCurrentSession,
-  useLogout,
-} from "@/features/auth/services";
+import { useCurrentSession, useLogout } from "@/features/auth/services";
 import { marketplacePath } from "@/features/home/data";
 import {
   categoryGroupBySlug,
@@ -47,21 +44,23 @@ import {
 import { cn } from "cn";
 
 const shopNav = [
-  { label: "Deals", to: "/marketplace?sort=deals" },
-  { label: "Best sellers", to: "/marketplace?sort=best-sellers" },
-  { label: "New arrivals", to: "/marketplace?sort=new" },
-  { label: "Brands", to: "/marketplace?sort=brands" },
+  { label: "Deals", to: "/?sort=deals" },
+  { label: "Best sellers", to: "/?sort=best-sellers" },
+  { label: "New arrivals", to: "/?sort=new" },
+  { label: "Brands", to: "/?sort=brands" },
   { label: "Track orders", to: "/track-orders" },
 ];
 
+const WHATSAPP_SUPPORT_URL = "https://wa.me/2347065488563";
+
 const navLinkClassName =
-  "shrink-0 py-3 text-[15px] text-white/90 hover:text-primary";
+  "shrink-0 py-4 text-[15px] text-white/90 hover:text-primary";
 
 const iconButtonClassName =
   "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-[10px] text-white outline-none hover:bg-white/10";
 
 const headerActionClassName =
-  "inline-flex cursor-pointer items-center gap-2 rounded-[10px] px-1.5 py-0.5 text-left text-white outline-none hover:bg-white/10";
+  "inline-flex cursor-pointer items-center gap-2 rounded-[10px] px-3 py-1.5 text-left text-white outline-none hover:bg-white/10";
 
 export function MarketplaceHeader() {
   const { pathname } = useLocation();
@@ -81,11 +80,7 @@ export function MarketplaceHeader() {
 
   function onSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    navigate(
-      searchCategory === "all"
-        ? "/marketplace"
-        : marketplacePath(searchCategory),
-    );
+    navigate(searchCategory === "all" ? "/" : marketplacePath(searchCategory));
   }
 
   function SearchField() {
@@ -130,11 +125,15 @@ export function MarketplaceHeader() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X className="size-5" /> : <List className="size-5" weight="regular" />}
+          {menuOpen ? (
+            <X className="size-5" />
+          ) : (
+            <List className="size-5" weight="regular" />
+          )}
         </button>
         <Logo
           variant="light"
-          to="/marketplace"
+          to="/"
           className="absolute left-1/2 -translate-x-1/2"
         />
         <div className="flex shrink-0 items-center">
@@ -147,7 +146,7 @@ export function MarketplaceHeader() {
       </div>
       <div className="mx-auto hidden max-w-marketplace items-center justify-between gap-4 px-4 py-5 md:flex md:px-6">
         <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-8">
-          <Logo variant="light" to="/marketplace" />
+          <Logo variant="light" to="/" />
           <SearchField />
         </div>
         <div className="flex shrink-0 items-center gap-4">
@@ -160,7 +159,7 @@ export function MarketplaceHeader() {
           <div className="mx-auto flex max-w-marketplace flex-col gap-3 text-white">
             <p className="text-xs font-medium text-white/60">Categories</p>
             <Link
-              to="/marketplace"
+              to="/"
               className="text-sm font-medium"
               onClick={() => setMenuOpen(false)}
             >
@@ -197,23 +196,25 @@ export function MarketplaceHeader() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              to="/support"
-              className="text-sm font-medium"
+            <a
+              href={WHATSAPP_SUPPORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium underline-offset-2"
               onClick={() => setMenuOpen(false)}
             >
               Contact support
-            </Link>
+            </a>
           </div>
         </div>
       ) : null}
-      <nav aria-label="Shop" className="hidden border-t border-white/15 md:block">
+      <nav
+        aria-label="Shop"
+        className="hidden border-t border-white/15 md:block"
+      >
         <div className="mx-auto flex max-w-marketplace items-center gap-6 px-4 py-1 md:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-6 overflow-x-auto">
-            <CategoriesMenu
-              activeSlug={category}
-              groups={categoryGroups}
-            />
+            <CategoriesMenu activeSlug={category} groups={categoryGroups} />
             {shopNav.map((item) => (
               <Link
                 key={item.to}
@@ -229,9 +230,14 @@ export function MarketplaceHeader() {
           </div>
           <p className="hidden shrink-0 text-[15px] text-white/90 sm:block">
             Need help?{" "}
-            <Link to="/support" className="text-white hover:text-primary">
+            <a
+              href={WHATSAPP_SUPPORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white underline-offset-2 hover:underline"
+            >
               Contact support
-            </Link>
+            </a>
           </p>
         </div>
       </nav>
@@ -265,9 +271,13 @@ function SearchCategorySelect({
         type="button"
         aria-label="Search category"
         size="sm"
-        className="h-full w-[8.25rem] shrink-0 rounded-l-[9px] rounded-r-none border-0 border-r border-border bg-transparent px-2.5 shadow-none hover:bg-secondary focus-visible:border-border focus-visible:ring-0 data-[size=sm]:h-full dark:bg-transparent dark:hover:bg-secondary [&_svg]:size-3 [&_svg]:text-navy"
+        iconWeight="bold"
+        iconClassName="size-3 text-navy"
+        className="h-full w-[8rem] shrink-0 rounded-l-[9px] rounded-r-none border-0 border-r border-border bg-transparent px-2.5 shadow-none hover:bg-secondary focus-visible:border-border focus-visible:ring-0 data-[size=sm]:h-full dark:bg-transparent dark:hover:bg-secondary"
       >
-        <SelectValue className="min-w-0 truncate">{label}</SelectValue>
+        <SelectValue className="min-w-0 truncate text-navy font-medium">
+          {label}
+        </SelectValue>
       </SelectTrigger>
       <SelectContent
         align="start"
@@ -285,12 +295,8 @@ function SearchCategorySelect({
   );
 }
 
-function isShopNavActive(
-  to: string,
-  pathname: string,
-  sort: string | null,
-) {
-  if (to.startsWith("/marketplace?sort=")) {
+function isShopNavActive(to: string, pathname: string, sort: string | null) {
+  if (to.startsWith("/?sort=")) {
     return sort === new URLSearchParams(to.split("?")[1]).get("sort");
   }
   return pathname === to;
@@ -320,7 +326,7 @@ function CartButton({ compact = false }: { compact?: boolean }) {
 
   return (
     <Link
-      to="/marketplace/cart"
+      to="/cart"
       className={compact ? iconButtonClassName : headerActionClassName}
       aria-label={label}
     >
@@ -357,7 +363,10 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
           />
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-54 mt-4.5 rounded-t-none">
+      <DropdownMenuContent
+        align="end"
+        className="min-w-54 mt-4.5 rounded-t-none"
+      >
         <DropdownMenuItem render={<Link to="/account" />}>
           Account
         </DropdownMenuItem>
@@ -432,7 +441,7 @@ function CategoriesMenu({
         <CaretDown className="size-3.5 mt-0.5" weight="bold" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-56">
-        <DropdownMenuItem render={<Link to="/marketplace" />}>
+        <DropdownMenuItem render={<Link to="/" />}>
           All supplies
         </DropdownMenuItem>
         {groups.map((group) =>

@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import {
   RedirectIfAuthenticated,
   RequireMarketplaceAuth,
@@ -7,18 +7,6 @@ import { AuthLayout } from "@/features/auth/components/auth-layout";
 import { ForgotPasswordPage } from "@/features/auth/pages/forgot-password";
 import { LoginPage } from "@/features/auth/pages/login";
 import { SignupPage } from "@/features/auth/pages/signup";
-import { BookDemoPage } from "@/features/landing-page/book-demo/pages";
-import { HomePage } from "@/features/landing-page/home/pages";
-import {
-  AboutPage,
-  BlogPage,
-  ContactPage,
-  CustomerSupportPage as PublicSupportPage,
-  GuidesPage,
-  CookiesPage,
-  PrivacyPolicyPage,
-  TermsOfUsePage,
-} from "@/features/home/pages/info";
 import { MarketplacePage } from "@/features/marketplace/pages";
 import { MarketplaceCartPage } from "@/features/marketplace/pages/cart";
 import { MarketplaceCheckoutPage } from "@/features/marketplace/pages/checkout";
@@ -28,6 +16,13 @@ import { MarketplaceProductPage as PublicMarketplaceProductPage } from "@/featur
 import { MarketplaceAccountPage } from "@/features/marketplace/pages/account";
 import { TrackOrdersPage } from "@/features/marketplace/pages/track-orders";
 import { TooltipProvider } from "@/shared/components/ui/tooltip";
+
+function LegacyMarketplaceRedirect() {
+  const { pathname, search, hash } = useLocation();
+  const rest = pathname.replace(/^\/marketplace/, "") || "/";
+  const suffix = rest.startsWith("/") ? rest : `/${rest}`;
+  return <Navigate to={`${suffix}${search}${hash}`} replace />;
+}
 
 export default function App() {
   return (
@@ -43,40 +38,22 @@ export default function App() {
           </Route>
           <Route element={<RequireMarketplaceAuth />}>
             <Route path="/account" element={<MarketplaceAccountPage />} />
+            <Route path="/checkout" element={<MarketplaceCheckoutPage />} />
             <Route
-              path="/marketplace/checkout"
-              element={<MarketplaceCheckoutPage />}
-            />
-            <Route
-              path="/marketplace/checkout/success"
+              path="/checkout/success"
               element={<MarketplaceCheckoutSuccessPage />}
             />
           </Route>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/marketplace" element={<MarketplacePage />} />
-          <Route path="/marketplace/cart" element={<MarketplaceCartPage />} />
+          <Route path="/" element={<MarketplacePage />} />
+          <Route path="/cart" element={<MarketplaceCartPage />} />
           <Route
-            path="/marketplace/checkout/confirmation"
+            path="/checkout/confirmation"
             element={<MarketplaceCheckoutConfirmationPage />}
           />
-          <Route
-            path="/marketplace/:slug"
-            element={<PublicMarketplaceProductPage />}
-          />
           <Route path="/track-orders" element={<TrackOrdersPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/book-a-demo" element={<BookDemoPage />} />
-          <Route
-            path="/speak-to-sales"
-            element={<Navigate to="/book-a-demo" replace />}
-          />
-          <Route path="/guides" element={<GuidesPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/support" element={<PublicSupportPage />} />
-          <Route path="/privacy" element={<PrivacyPolicyPage />} />
-          <Route path="/terms" element={<TermsOfUsePage />} />
-          <Route path="/cookies" element={<CookiesPage />} />
+          <Route path="/marketplace" element={<LegacyMarketplaceRedirect />} />
+          <Route path="/marketplace/*" element={<LegacyMarketplaceRedirect />} />
+          <Route path="/:slug" element={<PublicMarketplaceProductPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

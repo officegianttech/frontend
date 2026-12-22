@@ -232,8 +232,8 @@ export function MarketplaceCartSummary() {
           <Link
             to={
               signedIn
-                ? "/marketplace/checkout"
-                : loginPath("/marketplace/checkout")
+                ? "/checkout"
+                : loginPath("/checkout")
             }
             className={cn(
               buttonVariants(),
@@ -246,7 +246,7 @@ export function MarketplaceCartSummary() {
         )}
       </motion.div>
       <Link
-        to="/marketplace"
+        to="/"
         className="mt-4 inline-flex w-full items-center justify-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80"
       >
         Continue shopping

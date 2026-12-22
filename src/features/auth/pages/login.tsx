@@ -141,7 +141,7 @@ export function LoginPage() {
               />
               <Link
                 to={
-                  redirectTo === "/marketplace"
+                  redirectTo === "/"
                     ? "/forgot-password"
                     : `/forgot-password?${AUTH_REDIRECT_QUERY}=${encodeURIComponent(redirectTo)}`
                 }

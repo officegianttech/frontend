@@ -94,7 +94,7 @@ export function MarketplaceProductPage() {
   }
 
   if (!product) {
-    return <Navigate to="/marketplace" replace />;
+    return <Navigate to="/" replace />;
   }
 
   const Icon = homeCategories.find(
@@ -118,7 +118,7 @@ export function MarketplaceProductPage() {
         >
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li>
-              <Link to="/marketplace" className="transition-colors hover:text-navy">
+              <Link to="/" className="transition-colors hover:text-navy">
                 Marketplace
               </Link>
             </li>

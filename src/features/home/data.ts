@@ -170,12 +170,12 @@ export function formatNaira(amount: number) {
 }
 
 export function marketplacePath(categorySlug?: string) {
-  if (!categorySlug) return "/marketplace";
-  return `/marketplace?category=${categorySlug}`;
+  if (!categorySlug) return "/";
+  return `/?category=${categorySlug}`;
 }
 
 export function marketplaceProductPath(slug: string) {
-  return `/marketplace/${slug}`;
+  return `/${slug}`;
 }
 
 const LIVE_PRODUCTS_KEY = "og-marketplace-live-products-v1";

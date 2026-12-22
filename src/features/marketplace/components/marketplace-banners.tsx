@@ -9,7 +9,7 @@ const AUTO_ADVANCE_MS = 6000;
 
 const slides = [
   {
-    to: "/marketplace?sort=deals",
+    to: "/?sort=deals",
     image: bannerBackground,
     imageClassName: "object-cover object-left -scale-x-100",
     title: (
@@ -24,7 +24,7 @@ const slides = [
     ctaClassName: "bg-primary text-white",
   },
   {
-    to: "/marketplace?sort=brands",
+    to: "/?sort=brands",
     image: bannerBackground,
     imageClassName: "object-cover object-left -scale-x-100",
     title: (

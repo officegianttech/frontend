@@ -38,7 +38,7 @@ function MarketplaceCartContent() {
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
             <Link
-              to="/marketplace"
+              to="/"
               className="transition-colors hover:text-navy"
             >
               Marketplace

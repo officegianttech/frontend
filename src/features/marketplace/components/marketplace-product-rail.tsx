@@ -1,6 +1,9 @@
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
-import { MarketplaceProductCard } from "@/features/marketplace/components/marketplace-product-card";
+import {
+  MarketplaceProductCard,
+  MarketplaceProductCardSkeleton,
+} from "@/features/marketplace/components/marketplace-product-card";
 import type { MarketplaceCardProduct } from "@/features/marketplace/lib/products";
 import {
   marketplaceSlideItemStyle,
@@ -87,7 +90,20 @@ export function MarketplaceProductRail({
         {error ? (
           <p className="mt-4 text-sm text-muted-foreground">{error}</p>
         ) : loading ? (
-          <p className="mt-4 text-sm text-muted-foreground">Loading listings…</p>
+          <div className="mt-4 overflow-hidden" aria-busy="true">
+            <p className="sr-only">Loading listings</p>
+            <div className="flex w-full gap-x-5">
+              {Array.from({ length: perPage }, (_, index) => (
+                <div
+                  key={index}
+                  className="min-w-0"
+                  style={marketplaceSlideItemStyle(perPage, gap)}
+                >
+                  <MarketplaceProductCardSkeleton />
+                </div>
+              ))}
+            </div>
+          </div>
         ) : products.length === 0 ? (
           <p className="mt-4 text-sm text-muted-foreground">
             No listings to show yet.

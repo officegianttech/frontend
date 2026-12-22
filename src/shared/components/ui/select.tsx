@@ -35,9 +35,13 @@ function SelectTrigger({
   className,
   size = "default",
   children,
+  iconClassName,
+  iconWeight = "regular",
   ...props
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default";
+  iconClassName?: string;
+  iconWeight?: React.ComponentProps<typeof CaretDown>["weight"];
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -52,7 +56,13 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon
         render={
-          <CaretDown className="pointer-events-none size-4 text-muted-foreground" />
+          <CaretDown
+            className={cn(
+              "pointer-events-none size-4 text-muted-foreground",
+              iconClassName,
+            )}
+            weight={iconWeight}
+          />
         }
       />
     </SelectPrimitive.Trigger>

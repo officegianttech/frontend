@@ -20,21 +20,22 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
+import { corporateUrl } from "@/shared/lib/apps";
 
 const shop = [
-  { label: "All supplies", to: "/marketplace" },
-  { label: "Deals", to: "/marketplace?sort=deals" },
-  { label: "Best sellers", to: "/marketplace?sort=best-sellers" },
-  { label: "New arrivals", to: "/marketplace?sort=new" },
-  { label: "Brands", to: "/marketplace?sort=brands" },
+  { label: "All supplies", to: "/" },
+  { label: "Deals", to: "/?sort=deals" },
+  { label: "Best sellers", to: "/?sort=best-sellers" },
+  { label: "New arrivals", to: "/?sort=new" },
+  { label: "Brands", to: "/?sort=brands" },
   { label: "Track orders", to: "/track-orders" },
 ];
 
 const company = [
-  { label: "About", to: "/about" },
-  { label: "Contact", to: "/contact" },
-  { label: "Support", to: "/support" },
-  { label: "Book a demo", to: "/book-a-demo" },
+  { label: "About", href: corporateUrl("/about") },
+  { label: "Contact", href: corporateUrl("/contact") },
+  { label: "Support", href: corporateUrl("/support") },
+  { label: "Book a demo", href: corporateUrl("/book-a-demo") },
 ];
 
 const account = [
@@ -45,9 +46,9 @@ const account = [
 ];
 
 const legal = [
-  { label: "Terms", to: "/terms" },
-  { label: "Privacy", to: "/privacy" },
-  { label: "Cookies", to: "/cookies" },
+  { label: "Terms", href: corporateUrl("/terms") },
+  { label: "Privacy", href: corporateUrl("/privacy") },
+  { label: "Cookies", href: corporateUrl("/cookies") },
 ];
 
 const languages = [{ value: "en", label: "English" }];
@@ -152,10 +153,10 @@ export function MarketplaceFooter() {
           </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {legal.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className={linkClassName}>
+              <li key={item.href}>
+                <a href={item.href} className={linkClassName}>
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

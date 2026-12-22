@@ -191,7 +191,7 @@ export function MarketplaceCartLines() {
           device until you check out.
         </p>
         <Link
-          to="/marketplace"
+          to="/"
           className={cn(
             buttonVariants(),
             "mt-5 h-11 cursor-pointer rounded-[12px] px-6",

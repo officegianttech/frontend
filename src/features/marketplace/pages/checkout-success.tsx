@@ -39,7 +39,7 @@ function MarketplaceCheckoutSuccessContent() {
   }, [checkout.data?.status, order, clearCart]);
 
   if (!reference) {
-    return <Navigate to="/marketplace/cart" replace />;
+    return <Navigate to="/cart" replace />;
   }
 
   if (checkout.isError) {
@@ -52,7 +52,7 @@ function MarketplaceCheckoutSuccessContent() {
           If you were charged, contact support with your payment reference.
         </p>
         <Link
-          to="/marketplace/checkout"
+          to="/checkout"
           className={cn(
             buttonVariants({ variant: "outline" }),
             "mt-8 h-12 w-full cursor-pointer rounded-[12px] text-sm text-navy",
@@ -75,7 +75,7 @@ function MarketplaceCheckoutSuccessContent() {
             "Your cart is still saved. You can try checkout again."}
         </p>
         <Link
-          to="/marketplace/checkout"
+          to="/checkout"
           className={cn(
             buttonVariants(),
             "mt-8 h-12 w-full cursor-pointer rounded-[12px] text-sm",
@@ -132,7 +132,7 @@ function MarketplaceCheckoutSuccessContent() {
         <StatusCard placedOn={placedOn} />
         <HelpCard />
         <Link
-          to="/marketplace"
+          to="/"
           className={cn(
             buttonVariants({ variant: "outline" }),
             "h-12 w-full cursor-pointer rounded-[12px] text-sm text-navy",

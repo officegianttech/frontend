@@ -6,7 +6,7 @@ import { cn } from "cn";
 
 const tiles = [
   {
-    to: "/marketplace?category=printing-consumables",
+    to: "/?category=printing-consumables",
     label: "Printing",
     title: "Ink, paper, and the rest of the tray.",
     body: "The weekly print run, in one aisle.",
@@ -17,7 +17,7 @@ const tiles = [
     bodyClassName: "text-white/70",
   },
   {
-    to: "/marketplace?sort=deals",
+    to: "/?sort=deals",
     label: "Deals",
     title: "Marked down this week.",
     body: "Paper, pantry, and kit on the deals list.",
@@ -25,7 +25,7 @@ const tiles = [
     bodyClassName: "text-muted-foreground",
   },
   {
-    to: "/marketplace?category=office-furniture",
+    to: "/?category=office-furniture",
     label: "Furniture",
     title: "Chairs and desks.",
     body: "For the people who sit all day.",
@@ -35,7 +35,7 @@ const tiles = [
     bodyClassName: "text-navy/70",
   },
   {
-    to: "/marketplace?category=breakroom-pantry",
+    to: "/?category=breakroom-pantry",
     label: "Pantry",
     title: "Coffee and the rest.",
     body: "What the kitchen runs out of first.",

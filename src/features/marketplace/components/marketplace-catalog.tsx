@@ -1,7 +1,10 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useSearchParams } from "react-router-dom";
 import { homeCategories, homeProducts } from "@/features/home/data";
-import { MarketplaceProductCard } from "@/features/marketplace/components/marketplace-product-card";
+import {
+  MarketplaceProductCard,
+  MarketplaceProductCardSkeleton,
+} from "@/features/marketplace/components/marketplace-product-card";
 import type { MarketplaceCardProduct } from "@/features/marketplace/lib/products";
 import { toMarketplaceCardProduct } from "@/features/marketplace/lib/products";
 import {
@@ -72,7 +75,16 @@ export function MarketplaceCatalog() {
             ? "Could not load listings."
             : countLabel}
       </p>
-      {!loading && !error && products.length === 0 ? (
+      {loading ? (
+        <div
+          className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"
+          aria-busy="true"
+        >
+          {Array.from({ length: 12 }, (_, index) => (
+            <MarketplaceProductCardSkeleton key={index} />
+          ))}
+        </div>
+      ) : !error && products.length === 0 ? (
         <p className="mt-8 text-sm text-muted-foreground">
           Nothing in this category yet.
         </p>

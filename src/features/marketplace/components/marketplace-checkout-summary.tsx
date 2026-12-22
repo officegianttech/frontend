@@ -35,7 +35,7 @@ export function MarketplaceCheckoutSummary({
           Order summary
         </h2>
         <Link
-          to="/marketplace/cart"
+          to="/cart"
           className="text-sm font-medium text-primary hover:text-primary/80"
         >
           Edit cart

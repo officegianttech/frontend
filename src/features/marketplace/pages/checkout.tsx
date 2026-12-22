@@ -21,7 +21,7 @@ function MarketplaceCheckoutContent() {
   const [paying, setPaying] = useState(false);
 
   if (itemCount === 0) {
-    return <Navigate to="/marketplace/cart" replace />;
+    return <Navigate to="/cart" replace />;
   }
 
   return (
@@ -36,7 +36,7 @@ function MarketplaceCheckoutContent() {
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <li>
             <Link
-              to="/marketplace"
+              to="/"
               className="transition-colors hover:text-navy"
             >
               Marketplace
@@ -45,7 +45,7 @@ function MarketplaceCheckoutContent() {
           <li aria-hidden>/</li>
           <li>
             <Link
-              to="/marketplace/cart"
+              to="/cart"
               className="transition-colors hover:text-navy"
             >
               Cart

@@ -1,4 +1,4 @@
-export { ease } from "@/features/landing-page/home/lib/motion";
+export const ease = [0.22, 1, 0.36, 1] as const;
 
 export const marketplaceViewport = { once: true, amount: 0.35 } as const;
 

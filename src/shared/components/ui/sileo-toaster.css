@@ -1,0 +1,159 @@
+[data-og-toast-host] [data-sileo-viewport] {
+  z-index: 2147483647;
+  --sileo-width: 350px;
+}
+
+[data-og-toast-host] [data-sileo-viewport][data-position="top-center"] {
+  left: 50vw;
+}
+
+[data-og-toast-host] [data-sileo-toast] {
+  font-family: inherit;
+  filter: drop-shadow(0 10px 24px rgb(1 40 60 / 0.18));
+}
+
+[data-og-toast-host] [data-sileo-svg] {
+  opacity: 1;
+}
+
+[data-og-toast-host] [data-sileo-svg] > g {
+  filter: none;
+}
+
+[data-og-toast-host] [data-sileo-pill],
+[data-og-toast-host] [data-sileo-body] {
+  fill: #ffffff;
+}
+
+[data-og-toast-host] [data-sileo-title] {
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.2px;
+  min-width: 0;
+  max-width: 276px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-transform: none;
+}
+
+[data-og-toast-host] [data-sileo-badge] {
+  background: transparent;
+  padding: 0;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+[data-og-toast-host] [data-sileo-description] {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.2px;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+[data-og-toast-host] [data-sileo-toast]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+[data-og-toast-host] [data-sileo-button] {
+  color: var(--primary-foreground);
+  background-color: var(--primary);
+}
+
+[data-og-toast-host] [data-sileo-button]:hover {
+  background-color: #e56000;
+}
+
+[data-og-toast-host] .og-toast-content {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-og-toast-host] .og-toast-full-title {
+  color: var(--navy);
+  font-weight: 500;
+  white-space: pre-wrap;
+}
+
+[data-og-toast-host] .og-toast-full-title + .og-toast-message {
+  margin-top: 6px;
+}
+
+[data-og-toast-host] .og-toast-message {
+  white-space: pre-wrap;
+}
+
+[data-og-toast-host] .og-toast-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-og-toast-host]
+  .og-toast-content
+  > :not(.og-toast-controls)
+  + .og-toast-controls {
+  margin-top: 12px;
+}
+
+[data-og-toast-host] .og-toast-action {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  min-height: 30px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+[data-og-toast-host] .og-toast-action:hover {
+  background: #e56000;
+}
+
+[data-og-toast-host] .og-toast-action[data-toast-action="cancel"],
+[data-og-toast-host] .og-toast-dismiss {
+  color: var(--muted-foreground);
+  background: var(--secondary);
+}
+
+[data-og-toast-host] .og-toast-dismiss {
+  flex: 0 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+[data-og-toast-host] .og-toast-dismiss:hover {
+  color: var(--navy);
+  background: #e4e7ec;
+}
+
+[data-og-toast-host] [data-sileo-header-inner] {
+  align-items: flex-start;
+  max-width: 306px;
+  width: max-content;
+  white-space: normal;
+}
+
+[data-og-toast-host] [data-sileo-header-stack] {
+  flex-shrink: 0;
+}
