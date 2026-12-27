@@ -1,3 +1,4 @@
+import { CircleNotch } from "@phosphor-icons/react";
 import { Navigate, Outlet, useLocation, useSearchParams } from "react-router-dom";
 import { useCurrentSession } from "@/features/auth/services";
 
@@ -5,8 +6,9 @@ export const AUTH_REDIRECT_QUERY = "redirect";
 
 function SessionLoading() {
   return (
-    <div className="flex min-h-svh items-center justify-center text-sm text-muted-foreground">
-      Checking your session…
+    <div className="flex min-h-svh flex-col items-center justify-center gap-3 px-6 text-center">
+      <CircleNotch className="size-6 animate-spin text-primary" weight="bold" />
+      <p className="text-sm text-muted-foreground">Checking your session</p>
     </div>
   );
 }

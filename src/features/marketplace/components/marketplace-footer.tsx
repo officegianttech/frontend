@@ -200,7 +200,8 @@ function LanguageSelect({
           type="button"
           size="sm"
           aria-label="Language"
-          className={`${showLabel ? "mt-4" : ""} w-auto gap-2 rounded-[10px] border-white/20 px-3 text-white hover:bg-white/10`}
+          iconClassName="text-white/70"
+          className={`${showLabel ? "mt-4" : ""} w-auto gap-2 rounded-[10px] border-white/20 bg-transparent px-3 text-white shadow-none hover:bg-white/10 dark:bg-transparent dark:hover:bg-white/10`}
         >
           <GlobeSimple className="size-4 text-white" weight="regular" />
           <SelectValue>{label}</SelectValue>
