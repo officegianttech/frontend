@@ -74,7 +74,7 @@ export function MarketplaceProductPage() {
   if (liveId && !product && liveQuery.isPending) {
     return (
       <MarketplaceLayout>
-        <div className="mx-auto max-w-marketplace px-4 pt-6 pb-12 md:px-6">
+        <div className="mx-auto max-w-marketplace px-4 pt-4 pb-8 md:px-6 md:pt-6 md:pb-12">
           <p className="text-sm text-muted-foreground">Loading listing…</p>
         </div>
       </MarketplaceLayout>
@@ -84,7 +84,7 @@ export function MarketplaceProductPage() {
   if (liveId && !product && liveQuery.isError) {
     return (
       <MarketplaceLayout>
-        <div className="mx-auto max-w-marketplace px-4 pt-6 pb-12 md:px-6">
+        <div className="mx-auto max-w-marketplace px-4 pt-4 pb-8 md:px-6 md:pt-6 md:pb-12">
           <p className="text-sm text-muted-foreground">
             Could not load this listing.
           </p>
@@ -108,10 +108,10 @@ export function MarketplaceProductPage() {
 
   return (
     <MarketplaceLayout>
-      <div className="mx-auto max-w-marketplace px-4 pt-6 pb-12 md:px-6 md:pb-16">
+      <div className="mx-auto max-w-marketplace px-4 pt-4 pb-8 md:px-6 md:pt-6 md:pb-16">
         <motion.nav
           aria-label="Breadcrumb"
-          className="text-sm text-muted-foreground"
+          className="text-[11px] text-muted-foreground md:text-sm"
           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease }}
@@ -132,10 +132,10 @@ export function MarketplaceProductPage() {
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li className="text-navy">{product.name}</li>
+            <li className="min-w-0 truncate text-navy font-medium">{product.name}</li>
           </ol>
         </motion.nav>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:items-start">
+        <div className="mt-4 grid gap-6 md:mt-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}

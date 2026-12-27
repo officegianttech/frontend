@@ -55,7 +55,7 @@ export function DatePicker({
             disabled={disabled}
             data-empty={!selected}
             className={cn(
-              "h-10 w-full justify-start gap-2 px-3 font-normal data-[empty=true]:text-muted-foreground",
+              "w-full justify-start gap-2 px-3 font-normal data-[empty=true]:text-muted-foreground",
               className,
             )}
           />

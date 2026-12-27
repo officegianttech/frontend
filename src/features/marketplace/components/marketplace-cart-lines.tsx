@@ -24,16 +24,16 @@ function CartThumb({ product }: { product: CartProduct }) {
   return (
     <Link
       to={marketplaceProductPath(product.id)}
-      className="relative flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-secondary sm:size-28"
+      className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-secondary sm:size-24 md:size-28 md:rounded-[12px]"
     >
       {product.image ? (
         <img
           src={product.image}
           alt=""
-          className="size-full object-cover"
+          className="max-h-[78%] max-w-[78%] object-contain"
         />
       ) : Icon ? (
-        <Icon className="size-10 text-primary" weight="regular" />
+        <Icon className="size-8 text-primary md:size-10" weight="regular" />
       ) : null}
     </Link>
   );
@@ -52,21 +52,21 @@ function QuantityStepper({
 
   return (
     <div
-      className="inline-flex h-10 items-center rounded-[12px] border border-border px-1"
+      className="inline-flex h-8 items-center rounded-lg border border-border px-0.5 md:h-10 md:px-1"
       role="group"
       aria-label={`Quantity for ${productName}`}
     >
       <motion.button
         type="button"
-        className="inline-flex size-8 cursor-pointer items-center justify-center text-navy disabled:opacity-40"
+        className="inline-flex size-6 cursor-pointer items-center justify-center text-navy disabled:opacity-40 md:size-8"
         onClick={() => onChange(value - 1)}
         disabled={value <= 1}
         aria-label={`Decrease ${productName}`}
         whileTap={reduceMotion ? undefined : { scale: 0.88 }}
       >
-        <Minus className="size-3.5" weight="bold" />
+        <Minus className="size-2.5 md:size-3.5" weight="bold" />
       </motion.button>
-      <span className="relative min-w-8 overflow-hidden text-center text-sm font-medium tabular-nums">
+      <span className="relative min-w-6 overflow-hidden text-center text-xs font-medium tabular-nums md:min-w-8 md:text-sm">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={value}
@@ -82,13 +82,13 @@ function QuantityStepper({
       </span>
       <motion.button
         type="button"
-        className="inline-flex size-8 cursor-pointer items-center justify-center text-navy disabled:opacity-40"
+        className="inline-flex size-6 cursor-pointer items-center justify-center text-navy disabled:opacity-40 md:size-8"
         onClick={() => onChange(value + 1)}
         disabled={value >= 99}
         aria-label={`Increase ${productName}`}
         whileTap={reduceMotion ? undefined : { scale: 0.88 }}
       >
-        <Plus className="size-3.5" weight="bold" />
+        <Plus className="size-2.5 md:size-3.5" weight="bold" />
       </motion.button>
     </div>
   );
@@ -110,8 +110,8 @@ function CartLineRow({
     <motion.li
       layout
       className={cn(
-        "origin-top py-5 first:pt-0 last:pb-0",
-        index > 0 && "border-t border-border",
+        "origin-top py-4 first:pt-0 last:pb-0 md:py-5",
+        index > 0 && "border-t border-border/60",
       )}
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
@@ -123,26 +123,25 @@ function CartLineRow({
         layout: { duration: 0.28, ease },
       }}
     >
-      <div className="flex gap-4">
+      <div className="flex gap-3 md:gap-4">
         <CartThumb product={product} />
-        <div className="flex min-h-24 min-w-0 flex-1 flex-col justify-between gap-3 sm:min-h-28">
-          <div className="flex items-start justify-between gap-4 sm:gap-6">
+        <div className="flex min-h-20 min-w-0 flex-1 flex-col justify-between gap-2.5 sm:min-h-24 md:min-h-28 md:gap-3">
+          <div className="flex items-start justify-between gap-3 sm:gap-6">
             <div className="min-w-0 flex-1">
               <Link
                 to={marketplaceProductPath(product.id)}
-                className="block text-sm font-medium text-navy hover:text-primary md:text-base"
+                className="block text-xs font-medium text-navy hover:text-primary md:text-base"
               >
                 {product.name}
-                {product.detail ? `, ${product.detail}` : ""}
               </Link>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-0.5 truncate text-[11px] text-muted-foreground md:mt-1 md:text-sm">
                 {product.categoryName}
               </p>
             </div>
             <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={total}
-                className="shrink-0 text-sm font-semibold tabular-nums tracking-[-0.02em] text-navy md:text-base"
+                className="shrink-0 text-xs font-semibold tabular-nums tracking-[-0.02em] text-navy md:text-base"
                 initial={reduceMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
@@ -152,13 +151,13 @@ function CartLineRow({
               </motion.p>
             </AnimatePresence>
           </div>
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-row-reverse items-center justify-end gap-3 md:flex-row md:justify-between">
             <button
               type="button"
               onClick={() => removeItem(product.id)}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-destructive"
+              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-destructive md:gap-1.5 md:text-sm"
             >
-              <Trash className="size-4" weight="regular" />
+              <Trash className="size-3 md:size-4" weight="regular" />
               Remove
             </button>
             <QuantityStepper
@@ -180,13 +179,13 @@ export function MarketplaceCartLines() {
   if (lines.length === 0) {
     return (
       <motion.div
-        className="flex flex-col items-start rounded-[12px] border border-dashed border-border px-6 py-14"
+        className="flex flex-col items-start rounded-[10px] border border-dashed border-border px-4 py-10 md:rounded-[12px] md:px-6 md:py-14"
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease }}
       >
-        <p className="text-base font-medium text-navy">Your cart is empty</p>
-        <p className="mt-2 max-w-sm text-sm leading-6 text-navy/80">
+        <p className="text-sm font-medium text-navy md:text-base">Your cart is empty</p>
+        <p className="mt-2 max-w-sm text-xs leading-5 text-navy/80 md:text-sm md:leading-6">
           Browse the shop and add what you need. Your basket is saved on this
           device until you check out.
         </p>
@@ -194,7 +193,7 @@ export function MarketplaceCartLines() {
           to="/"
           className={cn(
             buttonVariants(),
-            "mt-5 h-11 cursor-pointer rounded-[12px] px-6",
+            "mt-4 px-5 md:mt-5",
           )}
         >
           Continue shopping

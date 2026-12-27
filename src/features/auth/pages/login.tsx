@@ -2,15 +2,19 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { CircleNotch } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, type FieldErrors } from "react-hook-form";
 import { toast } from "sonner";
 import {
   AUTH_REDIRECT_QUERY,
   postAuthPath,
   signupPath,
 } from "@/features/auth/components/auth-guard";
-import { AuthHeader } from "@/features/auth/components/auth-header";
+import {
+  AuthHeader,
+  AuthRequiredMark,
+} from "@/features/auth/components/auth-header";
 import { AuthStagger, AuthStaggerItem } from "@/features/auth/components/auth-stagger";
+import { GoogleMark } from "@/features/auth/components/google-mark";
 import { PasswordField } from "@/features/auth/components/password-field";
 import {
   getAuthErrorMessage,
@@ -19,17 +23,14 @@ import {
 } from "@/features/auth/services";
 import { loginSchema, type LoginValues } from "@/features/auth/lib/auth-schemas";
 import {
-  authButtonClassName,
+  authBrandLinkClassName,
   authFooterClassName,
   authFormClassName,
-  authInputClassName,
-  authLabelClassName,
   authLinkClassName,
   authStackClassName,
 } from "@/features/auth/lib/auth-styles";
 import { getApiMessage } from "@/shared/lib/api-message";
 import { api } from "@/shared/lib/api";
-import { corporateUrl } from "@/shared/lib/apps";
 import type { CurrentSession } from "@/features/auth/types";
 import { Button } from "@/shared/components/ui/button";
 import { Checkbox } from "@/shared/components/ui/checkbox";
@@ -50,6 +51,9 @@ export function LoginPage() {
       rememberMe: false,
     },
   });
+  const values = form.watch();
+  const canSubmit =
+    values.email.trim() !== "" && values.password.trim() !== "";
 
   function onSubmit(values: LoginValues) {
     login.mutate(
@@ -71,29 +75,48 @@ export function LoginPage() {
     );
   }
 
-  return (
-    <AuthStagger className={authStackClassName}>
-      <AuthStaggerItem>
-        <AuthHeader
-          title="Welcome back"
-          subtitle="Enter your email and password to continue."
-        />
-      </AuthStaggerItem>
+  function onInvalid(errors: FieldErrors<LoginValues>) {
+    toast.error(
+      errors.email?.message ?? errors.password?.message ?? "Please check the form.",
+    );
+  }
 
-      <AuthStaggerItem className="space-y-5">
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className={authFormClassName}
-          noValidate
-        >
-          <FieldGroup className="gap-4">
+  return (
+    <form
+      onSubmit={form.handleSubmit(onSubmit, onInvalid)}
+      className="w-full"
+      noValidate
+    >
+      <AuthStagger className={authStackClassName}>
+        <AuthStaggerItem className="w-full">
+          <AuthHeader title="Welcome back!" />
+        </AuthStaggerItem>
+
+        <AuthStaggerItem className={authFormClassName}>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full gap-2 text-xs text-navy shadow-xs sm:text-sm"
+          >
+            <GoogleMark className="size-4.5" />
+            Continue with Google
+          </Button>
+
+          <div className="flex w-full items-center gap-3">
+            <span className="h-px flex-1 bg-border" aria-hidden="true" />
+            <span className="text-xs text-muted-foreground">or</span>
+            <span className="h-px flex-1 bg-border" aria-hidden="true" />
+          </div>
+
+          <FieldGroup>
             <Controller
               name="email"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid} className="gap-1.5">
-                  <FieldLabel htmlFor={field.name} className={authLabelClassName}>
+                <Field data-invalid={fieldState.invalid} className="gap-2">
+                  <FieldLabel htmlFor={field.name}>
                     Email address
+                    <AuthRequiredMark />
                   </FieldLabel>
                   <Input
                     {...field}
@@ -102,11 +125,8 @@ export function LoginPage() {
                     placeholder="you@email.com"
                     autoComplete="email"
                     aria-invalid={fieldState.invalid}
-                    className={authInputClassName}
+                    aria-required
                   />
-                  {/* {fieldState.invalid ? (
-                    <FieldError errors={[fieldState.error]} className="text-xs" />
-                  ) : null} */}
                 </Field>
               )}
             />
@@ -115,7 +135,11 @@ export function LoginPage() {
               name="password"
               control={form.control}
               render={({ field, fieldState }) => (
-                <PasswordField field={field} fieldState={fieldState} />
+                <PasswordField
+                  field={field}
+                  fieldState={fieldState}
+                  placeholder="Enter password"
+                />
               )}
             />
 
@@ -126,7 +150,7 @@ export function LoginPage() {
                 render={({ field }) => (
                   <label
                     htmlFor="rememberMe"
-                    className="flex cursor-pointer items-center gap-2 text-sm text-foreground"
+                    className="flex w-fit cursor-pointer items-center gap-2 text-xs text-navy sm:text-sm"
                   >
                     <Checkbox
                       id="rememberMe"
@@ -134,6 +158,7 @@ export function LoginPage() {
                       onCheckedChange={(checked) => {
                         field.onChange(checked === true);
                       }}
+                      className="size-3.5 rounded-[3px] sm:size-4 sm:rounded-[4px] [&_svg]:!size-2.5 sm:[&_svg]:!size-3.5"
                     />
                     Remember me
                   </label>
@@ -145,7 +170,7 @@ export function LoginPage() {
                     ? "/forgot-password"
                     : `/forgot-password?${AUTH_REDIRECT_QUERY}=${encodeURIComponent(redirectTo)}`
                 }
-                className={`shrink-0 text-sm ${authLinkClassName}`}
+                className={authBrandLinkClassName}
               >
                 Forgot password?
               </Link>
@@ -154,8 +179,8 @@ export function LoginPage() {
 
           <Button
             type="submit"
-            className={authButtonClassName}
-            disabled={login.isPending}
+            className="w-full"
+            disabled={!canSubmit || login.isPending}
           >
             {login.isPending ? (
               <CircleNotch className="size-5 animate-spin" weight="bold" />
@@ -163,21 +188,17 @@ export function LoginPage() {
               "Login"
             )}
           </Button>
-        </form>
+        </AuthStaggerItem>
 
-        <p className={authFooterClassName}>
-          Don&apos;t have an account?{" "}
-          <Link to={signupPath(redirectTo)} className={authLinkClassName}>
-            Sign up
-          </Link>
-        </p>
-        <p className={authFooterClassName}>
-          Buying for a company?{" "}
-          <a href={corporateUrl("/login")} className={authLinkClassName}>
-            Company login
-          </a>
-        </p>
-      </AuthStaggerItem>
-    </AuthStagger>
+        <AuthStaggerItem>
+          <p className={authFooterClassName}>
+            New here?{" "}
+            <Link to={signupPath(redirectTo)} className={authLinkClassName}>
+              Create account
+            </Link>
+          </p>
+        </AuthStaggerItem>
+      </AuthStagger>
+    </form>
   );
 }

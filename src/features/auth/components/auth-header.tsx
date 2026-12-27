@@ -1,5 +1,4 @@
 import {
-  authEyebrowClassName,
   authSubtitleClassName,
   authTitleClassName,
 } from "@/features/auth/lib/auth-styles";
@@ -7,13 +6,19 @@ import {
 type AuthHeaderProps = {
   title: string;
   subtitle?: string;
-  eyebrow?: string;
 };
 
-export function AuthHeader({ title, subtitle, eyebrow }: AuthHeaderProps) {
+export function AuthRequiredMark() {
   return (
-    <header className="space-y-1.5 text-left">
-      {eyebrow ? <p className={authEyebrowClassName}>{eyebrow}</p> : null}
+    <span className="text-primary" aria-hidden="true">
+      *
+    </span>
+  );
+}
+
+export function AuthHeader({ title, subtitle }: AuthHeaderProps) {
+  return (
+    <header className="flex w-full flex-col items-center gap-1.5 text-center sm:gap-2">
       <h1 className={authTitleClassName}>{title}</h1>
       {subtitle ? <p className={authSubtitleClassName}>{subtitle}</p> : null}
     </header>

@@ -1,7 +1,14 @@
 import axios from "axios";
+import { z } from "zod";
 import { getApiMessage } from "@/shared/lib/api-message";
 import { api } from "@/shared/lib/api";
 import type { ApiSuccess } from "@/shared/types/api";
+
+export const welcomeNewsletterSchema = z.object({
+  email: z.email("Enter a valid email"),
+});
+
+export type WelcomeNewsletterInput = z.infer<typeof welcomeNewsletterSchema>;
 
 type SubscribeNewsletterResult = {
   id: string;

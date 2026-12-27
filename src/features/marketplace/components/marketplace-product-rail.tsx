@@ -18,7 +18,7 @@ import {
 const gap = "1.25rem";
 
 const arrowClassName =
-  "inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary";
+  "inline-flex size-5 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary md:size-8";
 
 type MarketplaceProductRailProps = {
   id: string;
@@ -52,7 +52,7 @@ export function MarketplaceProductRail({
         <div className="flex items-center justify-between gap-4">
           <motion.h2
             id={id}
-            className="text-lg font-medium tracking-[-0.03em] md:text-2xl"
+            className="text-base font-medium tracking-[-0.03em] md:text-2xl"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={marketplaceViewport}
@@ -62,7 +62,7 @@ export function MarketplaceProductRail({
           </motion.h2>
           {canSlide ? (
             <motion.div
-              className="flex shrink-0 items-center gap-2"
+              className="flex shrink-0 items-center gap-1.5 md:gap-2"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={marketplaceViewport}
@@ -74,7 +74,7 @@ export function MarketplaceProductRail({
                 className={arrowClassName}
                 onClick={prev}
               >
-                <CaretLeft className="size-4" weight="bold" />
+                <CaretLeft className="size-2.5 md:size-4" weight="bold" />
               </button>
               <button
                 type="button"
@@ -82,7 +82,7 @@ export function MarketplaceProductRail({
                 className={arrowClassName}
                 onClick={next}
               >
-                <CaretRight className="size-4" weight="bold" />
+                <CaretRight className="size-2.5 md:size-4" weight="bold" />
               </button>
             </motion.div>
           ) : null}

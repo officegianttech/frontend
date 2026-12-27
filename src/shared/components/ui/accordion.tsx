@@ -1,5 +1,6 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { CaretDown } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import { cn } from "cn";
 
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
@@ -25,8 +26,11 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
 function AccordionTrigger({
   className,
   children,
+  indicator,
   ...props
-}: AccordionPrimitive.Trigger.Props) {
+}: AccordionPrimitive.Trigger.Props & {
+  indicator?: ReactNode;
+}) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
@@ -38,10 +42,12 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <CaretDown
-          className="size-3.5 shrink-0 text-current transition-transform duration-200 ease-out group-data-panel-open:-rotate-180"
-          weight="bold"
-        />
+        {indicator ?? (
+          <CaretDown
+            className="size-3.5 shrink-0 text-current transition-transform duration-200 ease-out group-data-panel-open:-rotate-180"
+            weight="bold"
+          />
+        )}
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

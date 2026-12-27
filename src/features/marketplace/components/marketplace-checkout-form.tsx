@@ -1,8 +1,11 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import {
   getAuthErrorMessage,
+  isEmailUnverifiedError,
+  sessionQueryKey,
   useCurrentSession,
 } from "@/features/auth/services";
 import type { AuthUser } from "@/features/auth/types";
@@ -13,10 +16,9 @@ import { AddressAutocomplete } from "@/shared/components/address-autocomplete";
 import type { SelectedPlaceAddress } from "@/shared/lib/google-maps";
 import { Input } from "@/shared/components/ui/input";
 import { Label } from "@/shared/components/ui/label";
+import { Textarea } from "@/shared/components/ui/textarea";
 
 export const CHECKOUT_FORM_ID = "checkout-form";
-
-const fieldClassName = "h-11 rounded-[12px] px-3";
 
 type CheckoutFields = {
   firstName: string;
@@ -55,6 +57,7 @@ export function MarketplaceCheckoutForm({
   onPayingChange?: (paying: boolean) => void;
 }) {
   const reduceMotion = useReducedMotion();
+  const queryClient = useQueryClient();
   const session = useCurrentSession();
   const user = session.data?.user;
   const { lines } = useMarketplaceCart();
@@ -134,6 +137,11 @@ export function MarketplaceCheckoutForm({
         },
         onError: (error) => {
           onPayingChange?.(false);
+          if (isEmailUnverifiedError(error)) {
+            void queryClient.invalidateQueries({ queryKey: sessionQueryKey });
+            toast.error("Confirm your email to check out.");
+            return;
+          }
           toast.error(
             getAuthErrorMessage(error, "Could not start checkout."),
           );
@@ -146,17 +154,17 @@ export function MarketplaceCheckoutForm({
     <motion.form
       id={CHECKOUT_FORM_ID}
       onSubmit={handleSubmit}
-      className="space-y-8"
+      className="space-y-6 md:space-y-8"
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease }}
       noValidate
     >
-      <section className="space-y-4">
-        <h2 className="text-base font-medium tracking-[-0.03em] text-navy mb-6">
+      <section className="space-y-3 md:space-y-4">
+        <h2 className="mb-4 text-sm font-medium tracking-[-0.03em] text-navy md:mb-6 md:text-base">
           Contact information
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <Field
             id="checkout-firstName"
             label="First name"
@@ -207,12 +215,12 @@ export function MarketplaceCheckoutForm({
         />
       </section>
 
-      <section className="space-y-4 border-t border-border pt-8">
-        <h2 className="text-base font-medium tracking-[-0.03em] text-navy mb-6">
+      <section className="space-y-3 border-t border-border pt-6 md:space-y-4 md:pt-8">
+        <h2 className="mb-4 text-sm font-medium tracking-[-0.03em] text-navy md:mb-6 md:text-base">
           Delivery address
         </h2>
         <div className="grid gap-1.5">
-          <Label htmlFor="checkout-address" className="gap-1">
+          <Label htmlFor="checkout-address">
             Address
             <RequiredMark />
           </Label>
@@ -221,7 +229,6 @@ export function MarketplaceCheckoutForm({
             value={fields.address}
             placeholder="Start typing an address"
             invalid={Boolean(errors.address)}
-            className={fieldClassName}
             onAddressChange={(address) => {
               setPlace(null);
               update("address", address);
@@ -240,13 +247,12 @@ export function MarketplaceCheckoutForm({
             Delivery notes
             <span className="font-normal text-muted-foreground"> (optional)</span>
           </Label>
-          <textarea
+          <Textarea
             id="checkout-notes"
             value={fields.notes}
             onChange={(event) => update("notes", event.target.value)}
             rows={3}
             placeholder="Gate code, landmark, or how to find you"
-            className="w-full resize-y rounded-[12px] border border-input bg-transparent px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring"
           />
         </div>
       </section>
@@ -277,7 +283,7 @@ function Field({
 }) {
   return (
     <div className="grid gap-1.5">
-      <Label htmlFor={id} className="gap-1">
+      <Label htmlFor={id}>
         {label}
         {optional ? (
           <span className="font-normal text-muted-foreground"> (optional)</span>
@@ -292,7 +298,6 @@ function Field({
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={fieldClassName}
         aria-invalid={Boolean(error)}
         aria-required={!optional}
       />

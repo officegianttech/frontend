@@ -4,6 +4,7 @@ import {
   RequireMarketplaceAuth,
 } from "@/features/auth/components/auth-guard";
 import { AuthLayout } from "@/features/auth/components/auth-layout";
+import { ConfirmEmailPage } from "@/features/auth/pages/confirm-email";
 import { ForgotPasswordPage } from "@/features/auth/pages/forgot-password";
 import { LoginPage } from "@/features/auth/pages/login";
 import { SignupPage } from "@/features/auth/pages/signup";
@@ -35,6 +36,9 @@ export default function App() {
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             </Route>
+          </Route>
+          <Route element={<AuthLayout />}>
+            <Route path="/confirm-email" element={<ConfirmEmailPage />} />
           </Route>
           <Route element={<RequireMarketplaceAuth />}>
             <Route path="/account" element={<MarketplaceAccountPage />} />

@@ -7,6 +7,7 @@ export type AuthUser = {
   lastName: string;
   phone: string;
   status: "active" | "disabled";
+  emailVerified: boolean;
 };
 
 export type AuthMembership = {
@@ -28,6 +29,8 @@ export type CreateIndividualAccountInput = {
   lastName: string;
   email: string;
   password: string;
+  phoneCountryCode?: string;
+  phone?: string;
 };
 
 export type LoginInput = {

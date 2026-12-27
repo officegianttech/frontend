@@ -27,10 +27,10 @@ function MarketplaceCartContent() {
     .map(toMarketplaceCardProduct);
 
   return (
-    <div className="mx-auto max-w-marketplace px-4 pt-6 pb-12 md:px-6 md:pb-16 min-h-screen">
+    <div className="mx-auto min-h-screen max-w-marketplace px-4 pt-4 pb-10 md:px-6 md:pt-6 md:pb-16">
       <motion.nav
         aria-label="Breadcrumb"
-        className="text-sm text-muted-foreground"
+        className="text-xs text-muted-foreground md:text-sm"
         initial={reduceMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease }}
@@ -49,7 +49,7 @@ function MarketplaceCartContent() {
         </ol>
       </motion.nav>
       <motion.h1
-        className="mt-6 text-xl font-medium tracking-[-0.03em] text-navy md:text-3xl"
+        className="mt-4 text-lg font-medium tracking-[-0.03em] text-navy md:mt-6 md:text-3xl"
         initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease }}
@@ -57,16 +57,16 @@ function MarketplaceCartContent() {
         Cart
       </motion.h1>
       {isHydrating && lines.length > 0 ? (
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-xs text-muted-foreground md:text-sm">
           Updating listings…
         </p>
       ) : null}
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)] lg:items-start lg:gap-12">
+      <div className="mt-5 grid gap-6 md:mt-8 md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)] lg:items-start lg:gap-12">
         <MarketplaceCartLines />
         <MarketplaceCartSummary />
       </div>
       {recommended.length > 0 ? (
-        <div className="mt-14">
+        <div className="mt-10 md:mt-14">
           <MarketplaceProductRail
             id="cart-recommended"
             title="You might also need"

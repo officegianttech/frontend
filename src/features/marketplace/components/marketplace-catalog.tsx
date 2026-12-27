@@ -77,7 +77,7 @@ export function MarketplaceCatalog() {
       </p>
       {loading ? (
         <div
-          className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6"
+          className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-5 sm:mt-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6"
           aria-busy="true"
         >
           {Array.from({ length: 12 }, (_, index) => (
@@ -89,7 +89,7 @@ export function MarketplaceCatalog() {
           Nothing in this category yet.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6">
+        <div className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-5 sm:mt-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-5 xl:grid-cols-6">
           {products.map((product, index) => (
             <motion.div
               key={product.id}

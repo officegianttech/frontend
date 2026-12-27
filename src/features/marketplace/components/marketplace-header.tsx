@@ -13,6 +13,7 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
+import { loginPath } from "@/features/auth/components/auth-guard";
 import { useCurrentSession, useLogout } from "@/features/auth/services";
 import { marketplacePath } from "@/features/home/data";
 import {
@@ -90,7 +91,7 @@ export function MarketplaceHeader() {
         className="relative min-w-0 flex-1 md:max-w-xl"
         role="search"
       >
-        <div className="flex h-10 rounded-[10px] border border-border bg-white focus-within:border-navy/30">
+        <div className="flex h-9 rounded-[10px] border border-border bg-white focus-within:border-navy/30 md:h-10">
           <div className="hidden h-full md:flex">
             <SearchCategorySelect
               value={searchCategory}
@@ -102,16 +103,16 @@ export function MarketplaceHeader() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search supplies"
-            className="min-w-0 flex-1 bg-transparent py-0 pr-11 pl-3 text-sm text-navy outline-none placeholder:text-muted-foreground"
+            placeholder="Search supplies or brands"
+            className="min-w-0 flex-1 appearance-none bg-transparent py-0 pr-10 pl-2.5 text-xs text-navy outline-none placeholder:text-muted-foreground md:pr-11 md:pl-3 md:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
         </div>
         <button
           type="submit"
           aria-label="Search"
-          className="absolute top-1/2 right-1 inline-flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[8px] bg-primary text-white hover:bg-primary/80"
+          className="absolute top-1/2 right-0.5 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[7px] bg-primary text-white hover:bg-primary/80 md:right-1 md:size-8 md:rounded-[8px]"
         >
-          <MagnifyingGlass className="size-4" weight="regular" />
+          <MagnifyingGlass className="size-3.5 md:size-4" weight="regular" />
         </button>
       </form>
     );
@@ -119,7 +120,7 @@ export function MarketplaceHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy">
-      <div className="relative mx-auto flex max-w-marketplace items-center justify-between px-4 py-3 md:hidden">
+      <div className="relative mx-auto flex max-w-marketplace items-center justify-between px-4 py-2.5 md:hidden">
         <button
           type="button"
           className={iconButtonClassName}
@@ -143,7 +144,7 @@ export function MarketplaceHeader() {
           <CartButton compact />
         </div>
       </div>
-      <div className="px-4 pb-3 md:hidden">
+      <div className="px-4 pb-2.5 md:hidden">
         <SearchField />
       </div>
       <div className="mx-auto hidden max-w-marketplace items-center justify-between gap-4 px-4 py-5 md:flex md:px-6">
@@ -344,9 +345,28 @@ function CartButton({ compact = false }: { compact?: boolean }) {
 }
 
 function AccountMenu({ compact = false }: { compact?: boolean }) {
+  const location = useLocation();
   const session = useCurrentSession();
   const logout = useLogout();
   const user = session.data?.user;
+  const icon = (
+    <UserCircle className={compact ? "size-5" : "size-7"} weight="regular" />
+  );
+
+  if (!user) {
+    return (
+      <Link
+        to={loginPath(`${location.pathname}${location.search}`)}
+        className={compact ? iconButtonClassName : headerActionClassName}
+        aria-label={compact ? "Sign in" : undefined}
+      >
+        {icon}
+        {compact ? null : (
+          <HeaderActionCopy overline="Sign in" label="Account" />
+        )}
+      </Link>
+    );
+  }
 
   return (
     <DropdownMenu>
@@ -354,14 +374,11 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
         className={compact ? iconButtonClassName : headerActionClassName}
         aria-label={compact ? "Account" : undefined}
       >
-        <UserCircle
-          className={compact ? "size-5" : "size-7"}
-          weight="regular"
-        />
+        {icon}
         {compact ? null : (
           <HeaderActionCopy
-            overline={user ? "Hello," : "Sign in"}
-            label={user ? `${user.firstName} ${user.lastName}` : "Account"}
+            overline="Hello,"
+            label={`${user.firstName} ${user.lastName}`}
           />
         )}
       </DropdownMenuTrigger>
@@ -383,40 +400,17 @@ function AccountMenu({ compact = false }: { compact?: boolean }) {
         </DropdownMenuItem>
         <DropdownMenuSeparator className="mx-2 my-1.5 bg-muted" />
         <div className="flex flex-col gap-2 px-1.5 pt-0.5 pb-1">
-          {user ? (
-            <button
-              type="button"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "h-9 w-full justify-center rounded-[10px] px-3 py-0",
-              )}
-              onClick={() => logout.mutate()}
-              disabled={logout.isPending}
-            >
-              Log out
-            </button>
-          ) : (
-            <>
-              <DropdownMenuItem
-                render={<Link to="/login" />}
-                className={cn(
-                  buttonVariants(),
-                  "h-9 w-full justify-center rounded-[10px] px-3 py-0 text-white focus:bg-primary/80 focus:text-white",
-                )}
-              >
-                Login
-              </DropdownMenuItem>
-              <p className="text-center text-xs leading-5 text-muted-foreground">
-                New customer?{" "}
-                <Link
-                  to="/signup"
-                  className="font-medium text-navy hover:text-primary"
-                >
-                  Sign up
-                </Link>
-              </p>
-            </>
-          )}
+          <button
+            type="button"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "h-9 w-full justify-center rounded-[10px] px-3 py-0",
+            )}
+            onClick={() => logout.mutate()}
+            disabled={logout.isPending}
+          >
+            Log out
+          </button>
         </div>
       </DropdownMenuContent>
     </DropdownMenu>

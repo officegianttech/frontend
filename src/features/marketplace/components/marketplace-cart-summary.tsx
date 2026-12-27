@@ -1,4 +1,4 @@
-import { CaretDoubleRightIcon, CaretDown, Tag, X } from "@phosphor-icons/react";
+import { CaretDown, Tag, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
@@ -75,54 +75,54 @@ export function MarketplaceCartSummary() {
 
   return (
     <motion.aside
-      className="rounded-[12px] border border-border bg-white p-5 lg:sticky lg:top-32"
+      className="border-t border-border bg-white pt-5 md:rounded-[12px] md:border md:border-border md:p-5 lg:sticky lg:top-32"
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: reduceMotion ? 0 : 0.1, ease }}
     >
-      <h2 className="text-lg font-medium tracking-[-0.03em] text-navy">
+      <h2 className="text-sm font-medium tracking-[-0.03em] text-navy md:text-lg">
         Order summary
       </h2>
-      <dl className="mt-5 space-y-4 text-sm">
+      <dl className="mt-4 text-xs md:mt-5 space-y-4 md:text-sm">
         <div className="flex items-center justify-between gap-3">
-          <dt className="text-muted-foreground">Subtotal</dt>
-          <dd className="font-semibold text-navy">
+          <dt className="text-navy">Subtotal</dt>
+          <dd className="font-medium text-navy">
             <AnimatedMoney value={subtotal} />
           </dd>
         </div>
         {discount > 0 && coupon ? (
           <div className="flex items-center justify-between gap-3">
-            <dt className="text-muted-foreground">
+            <dt className="text-navy">
               Discount
               <span className="text-border"> · </span>
               <span className="font-medium text-navy">{coupon.code}</span>
             </dt>
-            <dd className="font-semibold text-primary">
+            <dd className="font-medium text-primary">
               −
               <AnimatedMoney value={discount} />
             </dd>
           </div>
         ) : null}
         <div className="flex items-center justify-between gap-3">
-          <dt className="text-muted-foreground">Shipping</dt>
-          <dd className="font-semibold text-navy">
+          <dt className="text-navy">Shipping</dt>
+          <dd className="font-medium text-navy">
             <AnimatedMoney value={shipping} />
           </dd>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <dt className="text-muted-foreground">VAT ({vatPercent}%)</dt>
-          <dd className="font-semibold text-navy">
+          <dt className="text-navy">VAT ({vatPercent}%)</dt>
+          <dd className="font-medium text-navy">
             <AnimatedMoney value={vat} />
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-          <dt className="font-semibold text-navy">Total</dt>
-          <dd className="text-base font-semibold tabular-nums text-navy">
+        <div className="flex items-center justify-between gap-3 border-dashed border-t border-border pt-3">
+          <dt className="font-medium text-navy">Total</dt>
+          <dd className="text-xs font-semibold tabular-nums text-navy md:text-sm">
             <AnimatedMoney value={total} />
           </dd>
         </div>
       </dl>
-      <div className="mt-5 border-t border-border pt-4">
+      <div className="mt-4 border-dashed border-t border-border pt-3 md:mt-5 md:pt-4">
         {coupon ? (
           <div className="flex items-center justify-between gap-3 rounded-[12px] bg-secondary px-3 py-2.5">
             <div className="flex min-w-0 items-center gap-2">
@@ -131,7 +131,7 @@ export function MarketplaceCartSummary() {
                 <p className="truncate text-sm font-medium text-navy">
                   {coupon.code}
                 </p>
-                <p className="truncate text-xs text-muted-foreground">
+                <p className="truncate text-xs text-navy">
                   {coupon.label} applied
                 </p>
               </div>
@@ -151,7 +151,7 @@ export function MarketplaceCartSummary() {
               type="button"
               disabled={empty}
               onClick={() => setCouponOpen((open) => !open)}
-              className="flex w-full cursor-pointer items-center justify-between gap-2 text-sm font-semibold text-navy disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full cursor-pointer items-center justify-between gap-2 text-xs font-semibold text-navy disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
               aria-expanded={couponOpen}
             >
               <span className="inline-flex items-center gap-2">
@@ -188,7 +188,7 @@ export function MarketplaceCartSummary() {
                         }
                       }}
                       placeholder="Enter code"
-                      className="h-10 rounded-[12px] uppercase tracking-wide"
+                      className="h-10 rounded-lg uppercase tracking-wide"
                       autoComplete="off"
                       spellCheck={false}
                       disabled={empty}
@@ -197,7 +197,7 @@ export function MarketplaceCartSummary() {
                     <Button
                       type="submit"
                       variant="outline"
-                      className="h-10 shrink-0 cursor-pointer rounded-[12px] px-3"
+                      className="shrink-0 px-3"
                       disabled={empty || !couponDraft.trim()}
                     >
                       Apply
@@ -217,16 +217,16 @@ export function MarketplaceCartSummary() {
         )}
       </div>
       <motion.div
-        className="mt-5"
+        className="mt-4 md:mt-5"
         whileTap={reduceMotion || checkoutLocked ? undefined : { scale: 0.97 }}
       >
         {checkoutLocked ? (
           <Button
             type="button"
-            className="h-12 w-full rounded-[12px] text-base"
+            className="w-full"
             disabled
           >
-            Check out
+            Proceed to checkout
           </Button>
         ) : (
           <Link
@@ -235,22 +235,19 @@ export function MarketplaceCartSummary() {
                 ? "/checkout"
                 : loginPath("/checkout")
             }
-            className={cn(
-              buttonVariants(),
-              "h-12 w-full cursor-pointer rounded-[12px] text-base",
-            )}
+            className={cn(buttonVariants(), "w-full")}
             aria-label={signedIn ? "Check out" : "Sign in to check out"}
           >
-            Check out
+            Proceed to checkout
           </Link>
         )}
       </motion.div>
       <Link
         to="/"
-        className="mt-4 inline-flex w-full items-center justify-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80"
+        className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs font-medium text-navy md:mt-4 md:text-sm"
       >
         Continue shopping
-        <CaretDoubleRightIcon className="size-3.5 shrink-0 mt-1" weight="bold" />
+        {/* <CaretDoubleRightIcon className="size-3.5 shrink-0 mt-1" weight="bold" /> */}
       </Link>
     </motion.aside>
   );

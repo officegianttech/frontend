@@ -57,7 +57,8 @@ export function postAuthPath(fromPathname?: string | null) {
     !path.startsWith("/\\") &&
     !path.startsWith("/login") &&
     !path.startsWith("/signup") &&
-    !path.startsWith("/forgot-password")
+    !path.startsWith("/forgot-password") &&
+    !path.startsWith("/confirm-email")
   ) {
     if (path === "/marketplace" || path.startsWith("/marketplace/") || path.startsWith("/marketplace?")) {
       const rest = path.replace(/^\/marketplace/, "") || "/";

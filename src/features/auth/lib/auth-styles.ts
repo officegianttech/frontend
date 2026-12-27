@@ -1,29 +1,21 @@
-export const authInputClassName =
-  "h-11! w-full rounded-lg border-border bg-white px-3.5 text-sm md:text-sm shadow-none placeholder:text-sm placeholder:text-muted-foreground/55 focus-visible:border-primary focus-visible:ring-0 focus-visible:ring-primary/15 transition-colors duration-200";
-
-export const authButtonClassName =
-  "mt-1 h-11 w-full cursor-pointer rounded-lg text-sm font-medium";
-
-export const authLabelClassName = "text-sm font-medium text-foreground";
-
 export const authTitleClassName =
-  "text-2xl font-semibold tracking-tight text-navy";
+  "text-base font-bold leading-7 tracking-[-0.6px] text-navy sm:text-xl sm:leading-[1.875rem]";
 
 export const authSubtitleClassName =
-  "text-sm leading-relaxed text-muted-foreground";
+  "text-xs font-normal leading-4 tracking-[-0.2px] text-navy sm:text-sm sm:leading-5";
 
-export const authEyebrowClassName =
-  "text-sm font-medium tracking-wide text-primary";
-
-export const authFooterClassName =
-  "text-center text-sm text-muted-foreground";
+export const authFooterClassName = "text-center text-xs text-navy sm:text-sm";
 
 export const authLinkClassName =
-  "font-medium text-primary transition-colors hover:text-primary/80";
+  "cursor-pointer font-medium text-navy no-underline transition-colors hover:text-primary hover:underline";
 
 export const authMutedLinkClassName =
-  "font-medium text-muted-foreground transition-colors hover:text-navy";
+  "cursor-pointer font-normal text-muted-foreground no-underline transition-colors hover:text-navy hover:underline";
 
-export const authFormClassName = "space-y-4";
+export const authBrandLinkClassName =
+  "h-auto cursor-pointer p-0 text-xs font-normal text-navy no-underline hover:underline sm:text-[13px]";
 
-export const authStackClassName = "w-full space-y-10";
+export const authFormClassName = "flex w-full flex-col gap-3 sm:gap-4";
+
+export const authStackClassName =
+  "flex w-full flex-col items-center gap-4 sm:gap-6";

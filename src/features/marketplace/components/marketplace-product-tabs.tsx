@@ -110,7 +110,7 @@ export function MarketplaceProductTabs({
   }
 
   return (
-    <div className="mt-10 md:mt-14">
+    <div className="mt-8 md:mt-14">
       <motion.nav
         ref={navRef}
         aria-label="Product details"
@@ -121,7 +121,7 @@ export function MarketplaceProductTabs({
         transition={{ duration: 0.4, delay: 0.2, ease }}
       >
         <LayoutGroup>
-          <div className="flex gap-6 overflow-x-auto md:gap-8">
+          <div className="flex gap-4 overflow-x-auto md:gap-8">
             {tabs.map((tab) => {
               const selected = tab.value === active;
 
@@ -132,7 +132,7 @@ export function MarketplaceProductTabs({
                   aria-current={selected ? "true" : undefined}
                   onClick={() => goTo(tab.value)}
                   className={cn(
-                    "relative shrink-0 cursor-pointer px-1 py-3 text-sm font-medium transition-colors",
+                    "relative shrink-0 cursor-pointer px-1 py-2.5 text-xs font-medium transition-colors md:py-3 md:text-sm",
                     selected
                       ? "text-navy"
                       : "text-muted-foreground hover:text-navy",
@@ -155,7 +155,7 @@ export function MarketplaceProductTabs({
       <motion.section
         id="product-information"
         aria-labelledby="product-information-heading"
-        className="border-b border-border py-10"
+        className="border-b border-border/60 py-6 md:py-10"
         style={{ scrollMarginTop: offset }}
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -164,11 +164,11 @@ export function MarketplaceProductTabs({
       >
         <h2
           id="product-information-heading"
-          className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
+          className="text-sm font-medium tracking-[-0.03em] text-navy md:text-lg"
         >
           Product information
         </h2>
-        <div className="mt-4 max-w-3xl space-y-4 text-sm leading-6 whitespace-pre-wrap text-navy/80">
+        <div className="mt-2 max-w-3xl space-y-3 text-xs leading-5 whitespace-pre-wrap text-navy md:mt-4 md:space-y-4 md:text-sm md:leading-6">
           {description?.trim() ? (
             description
               .trim()
@@ -182,7 +182,7 @@ export function MarketplaceProductTabs({
       <motion.section
         id="product-specifications"
         aria-labelledby="product-specifications-heading"
-        className="border-b border-border py-10"
+        className="border-b border-border/60 py-6 md:py-10"
         style={{ scrollMarginTop: offset }}
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -191,7 +191,7 @@ export function MarketplaceProductTabs({
       >
         <h2
           id="product-specifications-heading"
-          className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
+          className="text-sm font-medium tracking-[-0.03em] text-navy md:text-lg"
         >
           Specifications
         </h2>
@@ -200,7 +200,7 @@ export function MarketplaceProductTabs({
             <motion.div
               key={spec.label}
               className={cn(
-                "grid grid-cols-1 items-center gap-1 px-4 py-3.5 text-sm sm:grid-cols-2 sm:gap-8",
+                "grid items-center gap-1 px-3 py-3 text-xs grid-cols-2 sm:gap-8 md:px-4 md:py-3.5 md:text-sm",
                 index % 2 === 0 ? "bg-muted" : "bg-white",
               )}
               initial={reduceMotion ? false : { opacity: 0, x: -12 }}
@@ -213,7 +213,7 @@ export function MarketplaceProductTabs({
                   checked
                   aria-hidden
                   tabIndex={-1}
-                  className="pointer-events-none"
+                  className="pointer-events-none size-3 rounded-[3px] md:size-4 md:rounded-[4px] [&_svg]:!size-2.5 md:[&_svg]:!size-3.5"
                 />
                 {spec.label}
               </dt>
@@ -225,7 +225,7 @@ export function MarketplaceProductTabs({
       <motion.section
         id="product-reviews"
         aria-labelledby="product-reviews-heading"
-        className="border-b border-border py-10"
+        className="border-b border-border py-6 md:py-10"
         style={{ scrollMarginTop: offset }}
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -234,7 +234,7 @@ export function MarketplaceProductTabs({
       >
         <h2
           id="product-reviews-heading"
-          className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
+          className="text-sm font-medium tracking-[-0.03em] text-navy md:text-lg"
         >
           Reviews
         </h2>
@@ -242,7 +242,7 @@ export function MarketplaceProductTabs({
       </motion.section>
       <motion.div
         id="product-recommended"
-        className="py-10"
+        className="py-6 md:py-10"
         style={{ scrollMarginTop: offset }}
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -260,11 +260,11 @@ export function MarketplaceProductTabs({
           <section aria-labelledby="product-recommended-heading">
             <h2
               id="product-recommended-heading"
-              className="text-lg font-medium tracking-[-0.03em] text-navy md:text-2xl"
+              className="text-sm font-medium tracking-[-0.03em] text-navy md:text-lg"
             >
               Recommended products
             </h2>
-            <p className="mt-4 text-sm leading-6 text-navy/80">
+            <p className="mt-4 text-xs leading-5 text-navy md:text-sm md:leading-6">
               No recommended products to show yet.
             </p>
           </section>

@@ -6,9 +6,9 @@ import type {
   FieldPath,
   FieldValues,
 } from "react-hook-form";
+import { AuthRequiredMark } from "@/features/auth/components/auth-header";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { authInputClassName, authLabelClassName } from "@/features/auth/lib/auth-styles";
 import { cn } from "cn";
 
 type PasswordFieldProps<
@@ -20,6 +20,7 @@ type PasswordFieldProps<
   label?: string;
   placeholder?: string;
   autoComplete?: string;
+  requiredMark?: boolean;
   rightSlot?: ReactNode;
   className?: string;
 };
@@ -31,21 +32,20 @@ export function PasswordField<
   field,
   fieldState,
   label = "Password",
-  placeholder = "••••••••",
+  placeholder = "Enter password",
   autoComplete = "current-password",
+  requiredMark = true,
   rightSlot,
   className,
 }: PasswordFieldProps<TFieldValues, TName>) {
   const [visible, setVisible] = useState(false);
 
   return (
-    <Field
-      data-invalid={fieldState.invalid}
-      className={cn("gap-1.5", className)}
-    >
+    <Field data-invalid={fieldState.invalid} className={cn("gap-2", className)}>
       <div className="flex items-center justify-between gap-3">
-        <FieldLabel htmlFor={field.name} className={authLabelClassName}>
+        <FieldLabel htmlFor={field.name}>
           {label}
+          {requiredMark ? <AuthRequiredMark /> : null}
         </FieldLabel>
         {rightSlot}
       </div>
@@ -57,19 +57,25 @@ export function PasswordField<
           placeholder={placeholder}
           autoComplete={autoComplete}
           aria-invalid={fieldState.invalid}
-          className={cn(authInputClassName, "pr-11")}
+          aria-required={requiredMark}
+          className={cn(
+            "pr-10",
+            !visible &&
+              field.value &&
+              "font-[Verdana,sans-serif] !text-[10px] md:!text-xs",
+          )}
         />
         <button
           type="button"
-          className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-muted-foreground transition-colors hover:text-navy"
+          className="absolute top-1/2 right-1 inline-flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-navy"
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
           onClick={() => setVisible((current) => !current)}
         >
           {visible ? (
-            <EyeSlash className="size-4" weight="regular" />
+            <EyeSlash className="size-4.5" weight="regular" />
           ) : (
-            <Eye className="size-4" weight="regular" />
+            <Eye className="size-4.5" weight="regular" />
           )}
         </button>
       </div>

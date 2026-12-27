@@ -38,9 +38,7 @@ export function MenuHighlight({
         className,
       )}
       transition={
-        reduceMotion
-          ? { duration: 0 }
-          : { type: "spring", stiffness: 420, damping: 32, mass: 0.55 }
+        reduceMotion ? { duration: 0 } : { duration: 0.1, ease: [0.22, 1, 0.36, 1] }
       }
     />
   );

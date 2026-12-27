@@ -9,7 +9,7 @@ import {
 import { cn } from "cn";
 
 const arrowClassName =
-  "absolute top-1/2 z-10 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary";
+  "absolute top-1/2 z-10 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary md:size-9";
 
 type MarketplaceProductGalleryProps = {
   categorySlug: string;
@@ -33,7 +33,7 @@ function SlideVisual({
         alt=""
         className={cn(
           "max-h-full max-w-full object-contain",
-          size === "main" ? "p-10 md:p-14" : "p-2",
+          size === "main" ? "p-6 md:p-10 lg:p-14" : "p-1.5 md:p-2",
         )}
       />
     );
@@ -45,7 +45,7 @@ function SlideVisual({
 
   return (
     <Icon
-      className={size === "main" ? "size-24 text-primary md:size-32" : "size-6 text-primary"}
+      className={size === "main" ? "size-16 text-primary md:size-24 lg:size-32" : "size-5 text-primary md:size-6"}
       weight={slide.weight}
     />
   );
@@ -90,8 +90,8 @@ export function MarketplaceProductGallery({
   }
 
   return (
-    <div className="space-y-3">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-secondary">
+    <div className="space-y-2 md:space-y-3">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-secondary md:rounded-[12px]">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={current.id}
@@ -116,26 +116,26 @@ export function MarketplaceProductGallery({
             <motion.button
               type="button"
               aria-label="Previous image"
-              className={cn(arrowClassName, "left-3")}
+              className={cn(arrowClassName, "left-2 md:left-3")}
               whileTap={reduceMotion ? undefined : { scale: 0.9 }}
               onClick={() => step(-1)}
             >
-              <CaretLeft className="size-4" weight="bold" />
+              <CaretLeft className="size-3.5 md:size-4" weight="bold" />
             </motion.button>
             <motion.button
               type="button"
               aria-label="Next image"
-              className={cn(arrowClassName, "right-3")}
+              className={cn(arrowClassName, "right-2 md:right-3")}
               whileTap={reduceMotion ? undefined : { scale: 0.9 }}
               onClick={() => step(1)}
             >
-              <CaretRight className="size-4" weight="bold" />
+              <CaretRight className="size-3.5 md:size-4" weight="bold" />
             </motion.button>
           </>
         ) : null}
       </div>
       {slides.length > 0 ? (
-        <div className="grid grid-cols-5 gap-3">
+        <div className="grid grid-cols-5 gap-2 md:gap-3">
           {slides.map((slide, index) => {
             const selected = index === active;
 
@@ -151,7 +151,7 @@ export function MarketplaceProductGallery({
                 transition={{ duration: 0.4, delay: 0.08 + index * 0.04, ease }}
                 whileTap={reduceMotion ? undefined : { scale: 0.96 }}
                 className={cn(
-                  "relative flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-[12px] bg-secondary transition-colors duration-300",
+                  "relative flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-[10px] bg-secondary transition-colors duration-300 md:rounded-[12px]",
                   selected
                     ? "border-primary"
                     : "border-transparent hover:border-primary/30",

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { GlobeSimple } from "@phosphor-icons/react";
+import { GlobeSimple, Plus } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import { homeCategories, marketplacePath } from "@/features/home/data";
 import {
@@ -46,8 +46,8 @@ const account = [
 ];
 
 const legal = [
-  { label: "Terms", href: corporateUrl("/terms") },
-  { label: "Privacy", href: corporateUrl("/privacy") },
+  { label: "Terms of use", href: corporateUrl("/terms") },
+  { label: "Privacy policy", href: corporateUrl("/privacy") },
   { label: "Cookies", href: corporateUrl("/cookies") },
 ];
 
@@ -67,7 +67,14 @@ const footerColumns = [
 ];
 
 const linkClassName =
-  "text-sm text-white/70 transition-colors hover:text-primary";
+  "text-xs text-white/70 transition-colors hover:text-primary md:text-sm";
+
+const accordionIndicator = (
+  <Plus
+    className="size-3 shrink-0 text-current transition-transform duration-200 ease-out group-data-panel-open:rotate-45 md:size-3.5"
+    weight="bold"
+  />
+);
 
 export function MarketplaceFooter() {
   const reduceMotion = useReducedMotion();
@@ -77,42 +84,41 @@ export function MarketplaceFooter() {
     <footer className="border-t border-white/10 bg-navy text-white">
       <div className="border-t border-white/10">
         <motion.div
-          className="mx-auto grid max-w-marketplace grid-cols-1 gap-10 px-4 py-10 md:px-6 lg:grid-cols-[auto_1fr_auto] lg:items-start"
+          className="mx-auto grid max-w-marketplace grid-cols-1 gap-6 px-4 py-6 md:gap-10 md:px-6 md:py-10 lg:grid-cols-[auto_1fr_auto] lg:items-start"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={marketplaceViewport}
           transition={{ duration: 0.6, delay: 0.06, ease }}
         >
-          <div className="hidden space-y-4 lg:block lg:max-w-64">
+          <div className="lg:max-w-64">
             <FooterContact />
           </div>
-          <Accordion
-            multiple
-            className="border-t border-white/10 lg:hidden"
-          >
-            <AccordionItem value="Contact" className="border-white/10">
-              <AccordionTrigger className="text-white">Contact</AccordionTrigger>
-              <AccordionContent>
-                <FooterContact />
-              </AccordionContent>
-            </AccordionItem>
+          <Accordion className="border-t border-white/10 lg:hidden">
             {footerColumns.map((column) => (
               <AccordionItem
                 key={column.title}
                 value={column.title}
                 className="border-white/10"
               >
-                <AccordionTrigger className="text-white">
+                <AccordionTrigger
+                  className="py-3.5 text-xs text-white md:py-3 md:text-sm"
+                  indicator={accordionIndicator}
+                >
                   {column.title}
                 </AccordionTrigger>
-                <AccordionContent>
+                <AccordionContent className="pb-2.5 md:pb-3">
                   <FooterLinks links={column.links} />
                 </AccordionContent>
               </AccordionItem>
             ))}
             <AccordionItem value="Language" className="border-white/10">
-              <AccordionTrigger className="text-white">Language</AccordionTrigger>
-              <AccordionContent>
+              <AccordionTrigger
+                className="py-3.5 text-xs text-white md:py-3 md:text-sm"
+                indicator={accordionIndicator}
+              >
+                Language
+              </AccordionTrigger>
+              <AccordionContent className="pb-2.5 md:pb-3">
                 <LanguageSelect
                   value={language}
                   onValueChange={setLanguage}
@@ -142,16 +148,16 @@ export function MarketplaceFooter() {
       </div>
       <div className="border-t border-white/10">
         <motion.div
-          className="mx-auto flex max-w-marketplace flex-col items-center gap-6 px-4 py-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left md:px-6"
+          className="mx-auto flex max-w-marketplace flex-col items-center gap-3 px-4 py-4 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-left md:px-6 md:py-6"
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={marketplaceViewport}
           transition={{ duration: 0.5, delay: 0.1, ease }}
         >
-          <p className="text-sm text-white/70">
+          <p className="text-xs text-white/70 md:text-sm">
             © 2026 Office Giant. All rights reserved.
           </p>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:gap-x-5 sm:gap-y-2">
             {legal.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className={linkClassName}>
@@ -213,29 +219,32 @@ function LanguageSelect({
 
 function FooterContact() {
   return (
-    <div className="space-y-4 text-sm leading-6 text-white/70">
-      <p>
+    <div>
+      <p className="text-xs font-medium text-white lg:text-sm">
         Office Giant Technologies Ltd
-        <br />
-        31 Tyota Pagoda Mall, Admiralty Way
-        <br />
-        Lekki Phase 1, Lagos
       </p>
-      <p>
-        <a
-          href="mailto:info@officegiant.app"
-          className="transition-colors hover:text-primary"
-        >
-          info@officegiant.app
-        </a>
-        <br />
-        <a
-          href="tel:+23418882200"
-          className="transition-colors hover:text-primary"
-        >
-          +234 1 888 2200
-        </a>
-      </p>
+      <div className="mt-3 space-y-3 text-xs leading-5 text-white/70 md:mt-4 md:space-y-4 md:text-sm md:leading-6">
+        <p>
+          31 Tyota Pagoda Mall, Admiralty Way
+          <br />
+          Lekki Phase 1, Lagos
+        </p>
+        <p>
+          <a
+            href="mailto:info@officegiant.app"
+            className="transition-colors hover:text-primary"
+          >
+            info@officegiant.app
+          </a>
+          <br />
+          <a
+            href="tel:+23418882200"
+            className="transition-colors hover:text-primary"
+          >
+            +234 1 888 2200
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
@@ -244,7 +253,7 @@ type FooterLink = { label: string; to?: string; href?: string };
 
 function FooterLinks({ links }: { links: FooterLink[] }) {
   return (
-    <ul className="space-y-2.5">
+    <ul className="space-y-2 md:space-y-2.5">
       {links.map((link) => (
         <li key={link.href ?? link.to}>
           {link.href ? (

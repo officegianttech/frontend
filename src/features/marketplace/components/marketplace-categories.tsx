@@ -46,7 +46,7 @@ export function MarketplaceCategories() {
         <div className="flex items-center justify-between gap-4">
           <motion.h2
             id="shop-by-category"
-            className="text-lg font-medium tracking-[-0.03em] md:text-2xl"
+            className="text-base font-medium tracking-[-0.03em] md:text-2xl"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={marketplaceViewport}
@@ -56,7 +56,7 @@ export function MarketplaceCategories() {
           </motion.h2>
           {canSlide ? (
             <motion.div
-              className="flex shrink-0 items-center gap-2"
+              className="flex shrink-0 items-center gap-1.5 md:gap-2"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={marketplaceViewport}
@@ -65,18 +65,18 @@ export function MarketplaceCategories() {
               <button
                 type="button"
                 aria-label="Previous categories"
-                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary"
+                className="inline-flex size-5 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary md:size-8"
                 onClick={prev}
               >
-                <CaretLeft className="size-4" weight="bold" />
+                <CaretLeft className="size-2.5 md:size-4" weight="bold" />
               </button>
               <button
                 type="button"
                 aria-label="Next categories"
-                className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary"
+                className="inline-flex size-5 cursor-pointer items-center justify-center rounded-full border border-navy bg-white text-navy transition-colors duration-300 hover:bg-secondary md:size-8"
                 onClick={next}
               >
-                <CaretRight className="size-4" weight="bold" />
+                <CaretRight className="size-2.5 md:size-4" weight="bold" />
               </button>
             </motion.div>
           ) : null}
@@ -111,6 +111,7 @@ export function MarketplaceCategories() {
                 >
                   <Link
                     to={marketplacePath(category.slug)}
+                    aria-label={category.name}
                     className="group flex flex-col items-center gap-3 text-center"
                   >
                     <span
@@ -135,9 +136,9 @@ export function MarketplaceCategories() {
                         />
                       )}
                     </span>
-                    <span className="text-sm font-medium leading-5">
+                    {/* <span className="text-sm font-medium leading-5">
                       {category.name}
-                    </span>
+                    </span> */}
                   </Link>
                 </motion.div>
               );

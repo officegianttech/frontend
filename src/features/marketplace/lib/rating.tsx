@@ -29,7 +29,7 @@ export function RatingStars({
             weight={filled || half ? "fill" : "regular"}
             className={cn(
               "size-3.5",
-              filled || half ? "text-primary" : "text-navy/20",
+              filled || half ? "text-yellow-500" : "text-navy/20",
               className,
             )}
           />
